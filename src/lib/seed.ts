@@ -42,6 +42,8 @@ export async function ensureSeeded(): Promise<void> {
       phone: "01711-002244",
       email: "info@dhakamodel.edu.bd",
       website: "https://dhakamodel.edu.bd",
+      logoUrl: "/images/emblem-dma.svg",
+      bannerUrl: "/images/hero-campus.jpg",
       principalName: "Prof. Dr. Mahbubur Rahman",
       principalMessage:
         "Welcome to Dhaka Model Academy. Our mission is to nurture disciplined, tech-literate, and compassionate future leaders of Bangladesh through modern digital education.",
@@ -71,6 +73,8 @@ export async function ensureSeeded(): Promise<void> {
       address: "O.R. Nizam Road, Panchlaish, Chattogram-4000",
       phone: "01819-334455",
       email: "contact@ctgcrescent.edu.bd",
+      logoUrl: "/images/emblem-ctg.svg",
+      bannerUrl: "/images/smart-classroom.jpg",
       principalName: "Md. Kamrul Islam Chowdhury",
       principalMessage:
         "Committed to academic excellence and moral integrity across Chattogram division.",

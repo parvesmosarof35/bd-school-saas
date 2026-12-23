@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   GraduationCap,
-  Building2,
   CheckCircle2,
   ArrowRight,
   Globe,
@@ -16,6 +15,13 @@ import {
   FileCheck2,
   Sparkles,
   ExternalLink,
+  Award,
+  IdCard,
+  Receipt,
+  ClipboardCheck,
+  MapPin,
+  PhoneCall,
+  Layers,
 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 
@@ -28,6 +34,11 @@ interface PublicSchool {
   board: string;
   schoolType: string;
   district: string;
+  address?: string;
+  principalName?: string;
+  establishedYear?: number;
+  logoUrl?: string;
+  bannerUrl?: string;
   currentSession: string;
 }
 
@@ -36,6 +47,9 @@ export default function HomePage() {
   const { lang, setLang, refreshUser } = useApp();
   const [schools, setSchools] = useState<PublicSchool[]>([]);
   const [loadingRole, setLoadingRole] = useState<string | null>(null);
+  const [previewTab, setPreviewTab] = useState<"transcript" | "receipt" | "idcard" | "attendance">(
+    "transcript"
+  );
 
   useEffect(() => {
     fetch("/api/schools?public=1")
@@ -65,171 +79,250 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-700 text-white shadow-sm">
-              <GraduationCap className="h-6 w-6" />
+      {/* Floating Glassmorphic Navbar */}
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+          <Link href="/" className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-teal-700 to-emerald-900 text-white shadow-md shadow-teal-900/15">
+              <GraduationCap className="h-5 w-5 text-amber-300" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-lg font-bold tracking-tight text-slate-900">
+                <span className="text-lg font-extrabold tracking-tight text-slate-900">
                   {isBn ? "শিক্ষা-ওএস বিডি" : "ShikshaOS BD"}
                 </span>
-                <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-700 border border-teal-200">
+                <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-teal-800 border border-teal-200">
                   SaaS
                 </span>
               </div>
-              <p className="text-xs text-slate-500">
-                {isBn ? "বাংলাদেশি স্কুল ম্যানেজমেন্ট প্ল্যাটফর্ম" : "Cloud ERP for Bangladeshi Schools"}
+              <p className="text-[11px] font-medium text-slate-500">
+                {isBn ? "বাংলাদেশি স্কুল ম্যানেজমেন্ট প্ল্যাটফর্ম" : "Smart Cloud ERP for Bangladesh"}
               </p>
             </div>
-          </div>
+          </Link>
 
-          <div className="flex items-center gap-2.5">
+          <nav className="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-600">
+            <a href="#campus" className="hover:text-teal-700 transition">
+              {isBn ? "ক্যাম্পাস" : "Campus Life"}
+            </a>
+            <a href="#preview" className="hover:text-teal-700 transition">
+              {isBn ? "সিস্টেম প্রিভিউ" : "ERP Preview"}
+            </a>
+            <a href="#schools" className="hover:text-teal-700 transition">
+              {isBn ? "সক্রিয় স্কুল" : "Live Schools"}
+            </a>
+            <a href="#pricing" className="hover:text-teal-700 transition">
+              {isBn ? "প্যাকেজ" : "Pricing"}
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-2">
             <button
               onClick={() => setLang(isBn ? "en" : "bn")}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
             >
               <Globe className="h-3.5 w-3.5 text-teal-700" />
               {isBn ? "English" : "বাংলা"}
             </button>
             <Link
               href="/login"
-              className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
             >
               {isBn ? "লগইন" : "Sign In"}
             </Link>
             <Link
               href="/register-school"
-              className="rounded-lg bg-teal-700 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-teal-800"
+              className="rounded-xl bg-teal-700 px-4 py-2 text-xs font-bold text-white shadow-sm shadow-teal-900/20 hover:bg-teal-800 transition"
             >
-              {isBn ? "নতুন স্কুল খুলুন" : "Register School"}
+              {isBn ? "স্কুল নিবন্ধন" : "Launch School"}
             </Link>
           </div>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-teal-900 via-teal-800 to-emerald-900 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-100 ring-1 ring-white/20">
+      {/* Editorial Hero Section with Campus Photography & Floating UI Cards */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#042f2e] via-[#0f524c] to-[#064e3b] text-white">
+        <div
+          className="absolute inset-0 opacity-15"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.35) 1px, transparent 0)",
+            backgroundSize: "28px 28px",
+          }}
+        />
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+            {/* Left Copy & Instant Role Launcher */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold text-emerald-100 ring-1 ring-white/20 backdrop-blur">
                 <Sparkles className="h-3.5 w-3.5 text-amber-300" />
                 {isBn
-                  ? "মাল্টি-টেন্যান্ট SaaS • ১টি প্ল্যাটফর্মে শত শত স্কুল"
-                  : "Multi-Tenant SaaS • Built for Bangladesh Education Boards"}
+                  ? "মাল্টি-টেন্যান্ট SaaS • সকল শিক্ষা বোর্ডের জন্য উপযোগী"
+                  : "Multi-Tenant SaaS • Built for Bangladeshi Schools & Colleges"}
               </div>
-              <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl leading-tight">
+
+              <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl leading-[1.15]">
                 {isBn
-                  ? "বাংলাদেশের স্কুল, কলেজ ও মাদ্রাসার জন্য আধুনিক ডিজিটাল ক্যাম্পাস"
-                  : "Complete School Management SaaS Built for Bangladesh"}
+                  ? "বাংলাদেশের স্কুল ও কলেজের জন্য প্রিমিয়াম ডিজিটাল ক্যাম্পাস"
+                  : "Transform Your School Into a Modern Digital Campus"}
               </h1>
-              <p className="max-w-2xl text-base text-teal-100 sm:text-lg">
+
+              <p className="text-base text-teal-100/95 sm:text-lg leading-relaxed">
                 {isBn
-                  ? "ভর্তি, হাজিরা, NCTB গ্রেডিং (CQ+MCQ+Practical) ফলাফল, বিকাশ/নগদ বেতন রসিদ, আইডি কার্ড, প্রবেশপত্র এবং প্রতিটি স্কুলের নিজস্ব ওয়েবসাইট—সবকিছু এক জায়গায়।"
-                  : "Manage students, teachers, daily attendance, NCTB CQ+MCQ GPA results, bKash/Nagad tuition receipts, printable ID & admit cards, plus a live public website for every school."}
+                  ? "ভর্তি, দৈনিক হাজিরা, NCTB গ্রেডিং (CQ+MCQ+Practical) ফলাফল, বিকাশ/নগদ বেতন রসিদ, আইডি কার্ড এবং প্রতিটি স্কুলের নিজস্ব পাবলিক ওয়েবসাইট—সব এক প্ল্যাটফর্মে।"
+                  : "Unify admissions, daily attendance, NCTB CQ+MCQ GPA results, bKash/Nagad tuition receipts, digital ID cards, and a live public school website in one fast SaaS platform."}
               </p>
-              <div className="flex flex-wrap gap-3 pt-1">
+
+              <div className="flex flex-wrap gap-3">
                 <Link
                   href="/register-school"
-                  className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 shadow hover:bg-amber-300"
+                  className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-amber-500/25 hover:bg-amber-300 transition"
                 >
-                  {isBn ? "আপনার স্কুল সেটআপ করুন" : "Launch Your School Free"}
+                  {isBn ? "আপনার স্কুল সেটআপ করুন" : "Register Your School"}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
-                {schools[0] && (
-                  <Link
-                    href={`/school/${schools[0].slug}`}
-                    className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-5 py-3 text-sm font-semibold text-white ring-1 ring-white/25 hover:bg-white/20"
-                  >
-                    {isBn ? "ডেমো স্কুল ওয়েবসাইট দেখুন" : "View Live School Portal"}
-                    <ExternalLink className="h-4 w-4" />
-                  </Link>
-                )}
+                <Link
+                  href="/school/dhaka-model-academy"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-5 py-3 text-sm font-semibold text-white ring-1 ring-white/25 backdrop-blur hover:bg-white/20 transition"
+                >
+                  {isBn ? "ঢাকা মডেল একাডেমি পোর্টাল" : "Explore Demo School Site"}
+                  <ExternalLink className="h-4 w-4" />
+                </Link>
               </div>
-            </div>
 
-            {/* Instant 1-Click Role Demo Card */}
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl bg-white p-6 text-slate-900 shadow-2xl">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                  <div>
-                    <h2 className="text-base font-bold text-slate-900">
-                      {isBn ? "১-ক্লিক লাইভ ডেমো প্রবেশ" : "Instant Role-Based Demo"}
-                    </h2>
-                    <p className="text-xs text-slate-500">
-                      Target School: Dhaka Model Academy (EIIN: 108245)
-                    </p>
-                  </div>
-                  <ShieldCheck className="h-6 w-6 text-teal-700" />
+              {/* 1-Click Role Launcher Pills */}
+              <div className="rounded-2xl bg-slate-950/35 p-4 ring-1 ring-white/15 backdrop-blur-md">
+                <div className="flex items-center justify-between mb-2.5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                    {isBn ? "১-ক্লিক লাইভ ডেমো প্যানেল" : "1-Click Live Demo Access"}
+                  </span>
+                  <span className="text-[11px] text-teal-200">
+                    Dhaka Model Academy (EIIN: 108245)
+                  </span>
                 </div>
-
-                <div className="mt-4 grid gap-2.5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {[
                     {
                       key: "admin",
                       email: "principal@dhakamodel.edu.bd",
-                      title: isBn ? "প্রিন্সিপাল / স্কুল অ্যাডমিন" : "Principal / School Admin",
-                      sub: "Full ERP, Students, Teachers, Fees, Exams, Settings",
+                      label: isBn ? "প্রিন্সিপাল অ্যাডমিন" : "Principal Admin",
                       path: "/dashboard",
-                      badge: "Primary Target",
                     },
                     {
                       key: "super",
                       email: "superadmin@shikshaos.bd",
-                      title: isBn ? "সুপার অ্যাডমিন (SaaS মালিক)" : "SaaS Super Admin",
-                      sub: "Manage all schools, plans, EIIN & tenant switching",
+                      label: isBn ? "সুপার অ্যাডমিন (SaaS)" : "SaaS Super Admin",
                       path: "/super-admin",
-                      badge: "Multi-Tenant",
                     },
                     {
                       key: "teacher",
                       email: "teacher@dhakamodel.edu.bd",
-                      title: isBn ? "শিক্ষক প্যানেল" : "Teacher Portal",
-                      sub: "Take Attendance, Enter CQ/MCQ Marks, View Routine",
+                      label: isBn ? "শিক্ষক প্যানেল" : "Teacher Portal",
                       path: "/dashboard/attendance",
-                      badge: "Academic",
                     },
                     {
                       key: "accounts",
                       email: "accounts@dhakamodel.edu.bd",
-                      title: isBn ? "হিসাবরক্ষক (ফি ও রসিদ)" : "Accountant Portal",
-                      sub: "Monthly Tuition Invoices, bKash/Nagad Receipts, Ledger",
+                      label: isBn ? "হিসাব ও ফি" : "Accountant",
                       path: "/dashboard/fees",
-                      badge: "Finance",
                     },
                     {
                       key: "student",
                       email: "student@dhakamodel.edu.bd",
-                      title: isBn ? "শিক্ষার্থী / অভিভাবক" : "Student / Parent Portal",
-                      sub: "View GPA Marksheet, Fee Receipts, Routine & Attendance",
+                      label: isBn ? "শিক্ষার্থী পোর্টাল" : "Student / Parent",
                       path: "/portal",
-                      badge: "Guardian",
                     },
-                  ].map((item) => (
-                    <button
-                      key={item.key}
-                      onClick={() => quickLogin(item.email, item.path, item.key)}
-                      disabled={loadingRole !== null}
-                      className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-left transition hover:border-teal-600 hover:bg-teal-50/60"
-                    >
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm font-bold text-slate-900">{item.title}</span>
-                          <span className="rounded bg-teal-100 px-1.5 py-0.5 text-[10px] font-semibold text-teal-800">
-                            {item.badge}
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-slate-500">{item.sub}</p>
-                      </div>
-                      <span className="text-xs font-bold text-teal-700">
-                        {loadingRole === item.key ? "..." : "Enter →"}
-                      </span>
-                    </button>
-                  ))}
+                    {
+                      key: "public",
+                      email: "",
+                      label: isBn ? "পাবলিক ওয়েবসাইট" : "Public Result Site",
+                      path: "/school/dhaka-model-academy",
+                    },
+                  ].map((item) =>
+                    item.email ? (
+                      <button
+                        key={item.key}
+                        onClick={() => quickLogin(item.email, item.path, item.key)}
+                        disabled={loadingRole !== null}
+                        className="flex items-center justify-between rounded-xl bg-white/10 px-3 py-2 text-left text-xs font-semibold text-white hover:bg-amber-400 hover:text-slate-950 transition"
+                      >
+                        <span className="truncate">{item.label}</span>
+                        <span className="ml-1 opacity-75">
+                          {loadingRole === item.key ? "..." : "→"}
+                        </span>
+                      </button>
+                    ) : (
+                      <Link
+                        key={item.key}
+                        href={item.path}
+                        className="flex items-center justify-between rounded-xl bg-white/10 px-3 py-2 text-left text-xs font-semibold text-emerald-200 hover:bg-white/20 transition"
+                      >
+                        <span className="truncate">{item.label}</span>
+                        <span>↗</span>
+                      </Link>
+                    )
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Right Visual Showcase with Real Campus Photography */}
+            <div className="lg:col-span-6 relative">
+              <div className="relative rounded-3xl overflow-hidden border border-white/20 shadow-2xl bg-slate-900">
+                <img
+                  src="/images/hero-campus.jpg"
+                  alt="Bangladeshi School Campus"
+                  className="w-full h-[360px] sm:h-[430px] object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-transparent" />
+
+                {/* Floating Stat Card Top Left */}
+                <div className="absolute top-4 left-4 rounded-2xl bg-white/95 backdrop-blur px-4 py-2.5 text-slate-900 shadow-xl flex items-center gap-3">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+                    <ClipboardCheck className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-semibold text-slate-500">Today&apos;s Attendance</p>
+                    <p className="text-sm font-extrabold text-slate-900">96.8% Present</p>
+                  </div>
+                </div>
+
+                {/* Floating Stat Card Top Right */}
+                <div className="hidden sm:flex absolute top-4 right-4 rounded-2xl bg-slate-900/90 backdrop-blur px-3.5 py-2 text-white border border-white/15 shadow-xl items-center gap-2.5">
+                  <Award className="h-4 w-4 text-amber-300" />
+                  <span className="text-xs font-bold">NCTB GPA 5.00 Ready</span>
+                </div>
+
+                {/* Bottom Campus Strip inside Hero Card */}
+                <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-extrabold text-slate-950">
+                      LIVE MULTI-TENANT CLOUD
+                    </span>
+                    <p className="mt-1.5 text-base font-bold text-white">
+                      Dhaka Model Academy & Partner Campuses
+                    </p>
+                    <p className="text-xs text-teal-100">
+                      Cloudinary Media CDN • MongoDB Atlas • Instant Transcripts
+                    </p>
+                  </div>
+                  <div className="flex -space-x-2">
+                    <img
+                      src="/images/smart-classroom.jpg"
+                      alt="Smart Classroom"
+                      className="h-11 w-11 rounded-xl object-cover ring-2 ring-white shadow"
+                    />
+                    <img
+                      src="/images/library-study.jpg"
+                      alt="School Library"
+                      className="h-11 w-11 rounded-xl object-cover ring-2 ring-white shadow"
+                    />
+                    <img
+                      src="/images/bd-school-assembly.jpg"
+                      alt="Morning Assembly"
+                      className="h-11 w-11 rounded-xl object-cover ring-2 ring-white shadow"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
@@ -237,55 +330,425 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Active Tenant Schools */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
-          <div>
-            <h2 className="text-2xl font-bold text-slate-900">
-              {isBn ? "প্ল্যাটফর্মে যুক্ত সক্রিয় প্রতিষ্ঠানসমূহ" : "Active Schools on Platform"}
-            </h2>
-            <p className="text-sm text-slate-600">
-              {isBn
-                ? "প্রতিটি স্কুলের রয়েছে আলাদা ডাটাবেজ আইসোলেশন ও পাবলিক ওয়েবসাইট"
-                : "Each tenant school has isolated records, online admission form, and public result portal."}
-            </p>
+      {/* Education Boards Trust Bar */}
+      <div className="border-b border-slate-200 bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
+          <span className="font-bold uppercase tracking-wider text-slate-400">
+            {isBn ? "সকল বোর্ডের কারিকুলাম সমর্থিত" : "Compatible With All Bangladesh Boards"}
+          </span>
+          <div className="flex flex-wrap gap-3 font-semibold text-slate-700">
+            {["Dhaka", "Chattogram", "Rajshahi", "Cumilla", "Sylhet", "Madrasah", "English Version"].map(
+              (b) => (
+                <span key={b} className="rounded-full bg-slate-100 px-3 py-1">
+                  {b}
+                </span>
+              )
+            )}
           </div>
         </div>
+      </div>
 
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {schools.map((s) => (
-            <div
-              key={s._id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:shadow-md transition"
-            >
+      {/* Campus Life & Digital Transformation Bento Gallery */}
+      <section id="campus" className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-teal-700">
+              {isBn ? "ডিজিটাল ক্যাম্পাস অভিজ্ঞতা" : "Real Campus Impact"}
+            </span>
+            <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900">
+              {isBn
+                ? "ক্যাম্পাসের প্রতিটি কার্যক্রম এখন এক আধুনিক প্ল্যাটফর্মে"
+                : "Built Around Every Corner of a Bangladeshi School"}
+            </h2>
+          </div>
+          <p className="max-w-md text-sm text-slate-600">
+            {isBn
+              ? "সকালের অ্যাসেম্বলি থেকে স্মার্ট ক্লাসরুম, লাইব্রেরি ও পরীক্ষা—সব তথ্য রিয়েল-টাইমে সংরক্ষিত থাকে।"
+              : "From morning assembly attendance to smart classroom marks and digital libraries, every workflow stays connected."}
+          </p>
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-12">
+          {/* Large Feature Photo */}
+          <div className="md:col-span-6 relative group rounded-3xl overflow-hidden shadow-md border border-slate-200 h-80">
+            <img
+              src="/images/smart-classroom.jpg"
+              alt="Smart Classroom in Bangladesh"
+              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
+            <div className="absolute bottom-5 left-5 right-5 text-white">
+              <span className="rounded-full bg-teal-600 px-2.5 py-0.5 text-[10px] font-bold uppercase">
+                Smart Academics
+              </span>
+              <h3 className="mt-2 text-lg font-extrabold">
+                {isBn
+                  ? "ডিজিটাল ক্লাসরুম ও NCTB বিষয়ভিত্তিক রুটিন"
+                  : "Interactive Classrooms & NCTB Subject Mapping"}
+              </h3>
+              <p className="mt-1 text-xs text-slate-200">
+                CQ, MCQ, Practical & 4th Subject rules tailored for Bangla & English versions.
+              </p>
+            </div>
+          </div>
+
+          {/* Second Feature Photo */}
+          <div className="md:col-span-6 relative group rounded-3xl overflow-hidden shadow-md border border-slate-200 h-80">
+            <img
+              src="/images/library-study.jpg"
+              alt="Students Studying in Library"
+              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
+            <div className="absolute bottom-5 left-5 right-5 text-white">
+              <span className="rounded-full bg-amber-500 px-2.5 py-0.5 text-[10px] font-bold uppercase text-slate-950">
+                Student Portal
+              </span>
+              <h3 className="mt-2 text-lg font-extrabold">
+                {isBn
+                  ? "শিক্ষার্থী ও অভিভাবকদের জন্য লাইভ রেজাল্ট পোর্টাল"
+                  : "Student & Guardian Portal With Instant Transcripts"}
+              </h3>
+              <p className="mt-1 text-xs text-slate-200">
+                Check published GPA, class routine, attendance history, and paid fee receipts anytime.
+              </p>
+            </div>
+          </div>
+
+          {/* Bottom Strip Cards */}
+          <div className="md:col-span-5 relative group rounded-3xl overflow-hidden shadow-md border border-slate-200 h-64">
+            <img
+              src="/images/bd-school-assembly.jpg"
+              alt="Bangladeshi School Assembly"
+              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
+            <div className="absolute bottom-4 left-5 right-5 text-white">
+              <h3 className="text-base font-extrabold">
+                {isBn ? "১-ক্লিকে শ্রেণিভিত্তিক হাজিরা" : "One-Click Daily Section Attendance"}
+              </h3>
+              <p className="text-xs text-slate-200">
+                Track Morning & Day shifts with instant absentee remarks.
+              </p>
+            </div>
+          </div>
+
+          <div className="md:col-span-7 relative group rounded-3xl overflow-hidden shadow-md border border-slate-200 h-64">
+            <img
+              src="/images/hero-campus.jpg"
+              alt="Green School Campus"
+              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-teal-950/90 via-teal-950/35 to-transparent" />
+            <div className="absolute bottom-4 left-5 right-5 text-white flex flex-wrap items-end justify-between gap-3">
               <div>
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700 border border-teal-100">
-                    <Building2 className="h-6 w-6" />
-                  </div>
-                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 border border-emerald-200">
-                    EIIN: {s.eiin}
-                  </span>
-                </div>
-                <h3 className="mt-4 text-lg font-bold text-slate-900">{s.name}</h3>
-                <p className="text-sm font-medium text-teal-700">{s.nameBn}</p>
-                <p className="mt-2 text-xs text-slate-500">
-                  {s.schoolType} • {s.board} Board • {s.district}
+                <h3 className="text-base font-extrabold">
+                  {isBn
+                    ? "প্রতিটি স্কুলের জন্য অটোমেটিক পাবলিক ওয়েবসাইট"
+                    : "Every School Gets Its Own Public Portal & Online Admission"}
+                </h3>
+                <p className="text-xs text-teal-100 mt-0.5">
+                  Publish circulars, collect admission applications, and verify results by Student ID.
                 </p>
               </div>
-              <div className="mt-5 flex items-center gap-2 pt-4 border-t border-slate-100">
-                <Link
-                  href={`/school/${s.slug}`}
-                  className="flex-1 rounded-lg bg-teal-700 px-3 py-2 text-center text-xs font-semibold text-white hover:bg-teal-800"
-                >
-                  {isBn ? "পাবলিক পোর্টাল ও রেজাল্ট" : "Public Website & Results"}
-                </Link>
-                <Link
-                  href={`/school/${s.slug}#admission`}
-                  className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-                >
-                  {isBn ? "ভর্তি" : "Apply"}
-                </Link>
+              <Link
+                href="/register-school"
+                className="rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-teal-900 hover:bg-amber-300 transition"
+              >
+                Create School Site →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive ERP Preview Showcase */}
+      <section id="preview" className="border-y border-slate-200 bg-white py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-teal-700">
+              {isBn ? "বিল্ট-ইন স্মার্ট আউটপুট" : "Interactive System Preview"}
+            </span>
+            <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900">
+              {isBn
+                ? "প্রিন্ট-রেডি নম্বরপত্র, বিকাশ রসিদ ও ডিজিটাল আইডি কার্ড"
+                : "Print-Ready Documents Built for Bangladeshi Schools"}
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-2 mb-6">
+            {[
+              { id: "transcript", label: "NCTB GPA Marksheet", icon: Award },
+              { id: "receipt", label: "bKash / Nagad Fee Receipt", icon: Receipt },
+              { id: "idcard", label: "Digital Student ID Card", icon: IdCard },
+              { id: "attendance", label: "Daily Attendance Sheet", icon: ClipboardCheck },
+            ].map((t) => (
+              <button
+                key={t.id}
+                onClick={() => setPreviewTab(t.id as typeof previewTab)}
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition ${
+                  previewTab === t.id
+                    ? "bg-teal-700 text-white shadow-sm"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                }`}
+              >
+                <t.icon className="h-4 w-4" />
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="mx-auto max-w-4xl rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
+            {previewTab === "transcript" && (
+              <div className="rounded-2xl border-2 border-slate-800 bg-white p-6">
+                <div className="flex items-center justify-between border-b border-slate-200 pb-4 mb-4">
+                  <div className="flex items-center gap-3">
+                    <img src="/images/emblem-dma.svg" alt="DMA Crest" className="h-12 w-12" />
+                    <div>
+                      <h3 className="text-base font-extrabold text-slate-900">
+                        DHAKA MODEL ACADEMY
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        EIIN: 108245 • Dhaka Board • Half-Yearly Examination 2026
+                      </p>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800">
+                      GPA: 5.00 (A+)
+                    </span>
+                    <p className="text-[11px] text-slate-500 mt-1">Merit Rank: #1</p>
+                  </div>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs border-collapse">
+                    <thead>
+                      <tr className="bg-slate-100 text-left">
+                        <th className="p-2.5 border border-slate-200">Code</th>
+                        <th className="p-2.5 border border-slate-200">Subject</th>
+                        <th className="p-2.5 border border-slate-200">CQ</th>
+                        <th className="p-2.5 border border-slate-200">MCQ</th>
+                        <th className="p-2.5 border border-slate-200">Total</th>
+                        <th className="p-2.5 border border-slate-200">Grade / GP</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[
+                        ["101", "Bangla", "62", "26", "88/100", "A+ (5.00)"],
+                        ["107", "English", "84", "—", "84/100", "A+ (5.00)"],
+                        ["109", "Mathematics", "66", "28", "94/100", "A+ (5.00)"],
+                        ["136", "Physics (CQ+MCQ+Prac)", "45", "22+24", "91/100", "A+ (5.00)"],
+                      ].map((row) => (
+                        <tr key={row[0]}>
+                          <td className="p-2.5 border border-slate-200">{row[0]}</td>
+                          <td className="p-2.5 border border-slate-200 font-bold">{row[1]}</td>
+                          <td className="p-2.5 border border-slate-200">{row[2]}</td>
+                          <td className="p-2.5 border border-slate-200">{row[3]}</td>
+                          <td className="p-2.5 border border-slate-200 font-bold">{row[4]}</td>
+                          <td className="p-2.5 border border-slate-200 font-extrabold text-teal-700">
+                            {row[5]}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {previewTab === "receipt" && (
+              <div className="mx-auto max-w-md rounded-2xl border-2 border-slate-800 bg-white p-6 space-y-3 text-xs">
+                <div className="flex items-center justify-between border-b pb-3">
+                  <div>
+                    <h3 className="font-extrabold text-sm">DHAKA MODEL ACADEMY</h3>
+                    <p className="text-slate-500">Money Receipt • RCP-2026-8801</p>
+                  </div>
+                  <span className="rounded bg-pink-100 px-2.5 py-1 font-bold text-pink-700">
+                    bKash Paid
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-1.5">
+                  <p>
+                    Student: <strong>Ayman Sadiq</strong>
+                  </p>
+                  <p>
+                    ID: <strong>DMA-2026-1001</strong>
+                  </p>
+                  <p>
+                    Class: <strong>Class 10 (Science-A)</strong>
+                  </p>
+                  <p>
+                    Month: <strong>December 2026</strong>
+                  </p>
+                </div>
+                <div className="border-y py-2 space-y-1">
+                  <div className="flex justify-between">
+                    <span>Monthly Tuition Fee</span>
+                    <strong>৳1,800</strong>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>ICT Lab Fee</span>
+                    <strong>৳300</strong>
+                  </div>
+                </div>
+                <div className="flex justify-between text-sm font-extrabold text-teal-800">
+                  <span>Total Paid (TrxID: BKS8X92KL1)</span>
+                  <span>৳2,100</span>
+                </div>
+              </div>
+            )}
+
+            {previewTab === "idcard" && (
+              <div className="mx-auto max-w-xs rounded-2xl border-2 border-teal-800 overflow-hidden bg-white text-center shadow-lg">
+                <div className="bg-teal-800 text-white py-3 px-4">
+                  <p className="text-xs font-extrabold uppercase">Dhaka Model Academy</p>
+                  <p className="text-[10px] text-teal-200">STUDENT IDENTITY CARD • 2026</p>
+                </div>
+                <div className="p-5 space-y-2.5">
+                  <img
+                    src="/images/emblem-dma.svg"
+                    alt="Student Crest"
+                    className="mx-auto h-16 w-16 rounded-2xl"
+                  />
+                  <h4 className="text-sm font-extrabold">Ayman Sadiq (আয়মান সাদিক)</h4>
+                  <p className="inline-block rounded-full bg-teal-50 border border-teal-200 px-3 py-0.5 font-mono text-xs font-bold text-teal-800">
+                    DMA-2026-1001
+                  </p>
+                  <div className="grid grid-cols-2 gap-1 bg-slate-50 rounded-xl p-2.5 text-left text-[11px]">
+                    <span>Class: <strong>10 (Sci-A)</strong></span>
+                    <span>Roll: <strong>#1</strong></span>
+                    <span>Blood: <strong className="text-rose-600">O+</strong></span>
+                    <span>Shift: <strong>Morning</strong></span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {previewTab === "attendance" && (
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3 text-xs">
+                <div className="flex justify-between items-center">
+                  <h3 className="font-extrabold text-sm">Class 10 (Science-A) • Morning Shift</h3>
+                  <span className="rounded-full bg-emerald-100 px-3 py-1 font-bold text-emerald-800">
+                    4 Present • 1 Absent
+                  </span>
+                </div>
+                {[
+                  ["#1", "Ayman Sadiq", "PRESENT"],
+                  ["#2", "Tasnim Tabassum", "PRESENT"],
+                  ["#3", "Rafid Hasan", "ABSENT (Guardian Notified)"],
+                  ["#4", "Mehjabin Rahman", "PRESENT"],
+                ].map((r) => (
+                  <div key={r[0]} className="flex justify-between items-center rounded-xl bg-slate-50 p-2.5">
+                    <span>
+                      <strong>{r[0]}</strong> {r[1]}
+                    </span>
+                    <span
+                      className={`rounded-lg px-2.5 py-0.5 font-bold ${
+                        r[2] === "PRESENT"
+                          ? "bg-emerald-600 text-white"
+                          : "bg-rose-600 text-white"
+                      }`}
+                    >
+                      {r[2]}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Active Tenant Schools With Visual Campus Banners & Emblems */}
+      <section id="schools" className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-teal-700">
+              {isBn ? "মাল্টি-স্কুল ডিরেক্টরি" : "Live Multi-Tenant Schools"}
+            </span>
+            <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900">
+              {isBn ? "প্ল্যাটফর্মে যুক্ত সক্রিয় প্রতিষ্ঠানসমূহ" : "Schools Running on ShikshaOS BD"}
+            </h2>
+          </div>
+          <Link
+            href="/register-school"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-bold text-white hover:bg-slate-800"
+          >
+            <Layers className="h-4 w-4 text-amber-300" />
+            {isBn ? "নতুন স্কুল যোগ করুন" : "Onboard New School"}
+          </Link>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          {schools.map((s, idx) => (
+            <div
+              key={s._id}
+              className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm hover:shadow-xl transition flex flex-col"
+            >
+              <div className="relative h-48 overflow-hidden bg-teal-900">
+                <img
+                  src={
+                    s.bannerUrl ||
+                    (idx % 2 === 0 ? "/images/hero-campus.jpg" : "/images/smart-classroom.jpg")
+                  }
+                  alt={s.name}
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
+                <span className="absolute top-4 right-4 rounded-full bg-white/95 px-3 py-1 text-xs font-extrabold text-teal-900 shadow">
+                  EIIN: {s.eiin}
+                </span>
+                <div className="absolute bottom-4 left-5 flex items-center gap-3.5">
+                  <img
+                    src={
+                      s.logoUrl ||
+                      (idx % 2 === 0 ? "/images/emblem-dma.svg" : "/images/emblem-ctg.svg")
+                    }
+                    alt={`${s.name} Crest`}
+                    className="h-14 w-14 rounded-2xl border-2 border-white bg-white p-0.5 shadow-lg"
+                  />
+                  <div className="text-white">
+                    <h3 className="text-lg font-extrabold">{s.name}</h3>
+                    <p className="text-xs font-medium text-teal-200">{s.nameBn}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div className="space-y-2 text-xs text-slate-600">
+                  <p className="flex items-center gap-2">
+                    <GraduationCap className="h-4 w-4 text-teal-700 shrink-0" />
+                    <span>
+                      {s.schoolType} • <strong>{s.board} Board</strong> • Est.{" "}
+                      {s.establishedYear || 1998}
+                    </span>
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <MapPin className="h-4 w-4 text-teal-700 shrink-0" />
+                    <span>{s.address || `${s.district}, Bangladesh`}</span>
+                  </p>
+                  {s.principalName && (
+                    <p className="flex items-center gap-2">
+                      <ShieldCheck className="h-4 w-4 text-teal-700 shrink-0" />
+                      <span>Principal: {s.principalName}</span>
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-3 pt-3 border-t border-slate-100">
+                  <Link
+                    href={`/school/${s.slug}`}
+                    className="flex-1 rounded-xl bg-teal-700 px-4 py-2.5 text-center text-xs font-bold text-white hover:bg-teal-800 transition"
+                  >
+                    {isBn ? "পাবলিক ওয়েবসাইট ও রেজাল্ট" : "Visit Public Portal & Results"}
+                  </Link>
+                  <Link
+                    href={`/school/${s.slug}#admission`}
+                    className="rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition"
+                  >
+                    {isBn ? "ভর্তি আবেদন" : "Online Admission"}
+                  </Link>
+                </div>
               </div>
             </div>
           ))}
@@ -295,10 +758,10 @@ export default function HomePage() {
       {/* Core Modules Grid */}
       <section className="border-t border-slate-200 bg-white py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <h2 className="text-2xl font-bold text-slate-900 text-center">
-            {isBn ? "বাংলাদেশি স্কুলের জন্য প্রয়োজনীয় সকল মডিউল" : "Everything a Bangladeshi School Needs"}
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 text-center">
+            {isBn ? "বাংলাদেশি স্কুলের জন্য সম্পূর্ণ ERP সমাধান" : "Complete School ERP Suite"}
           </h2>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 icon: Users,
@@ -331,10 +794,15 @@ export default function HomePage() {
                 desc: "Manage unlimited schools from one Super Admin panel with subscription tiers, student limits & SMS credits.",
               },
             ].map((f) => (
-              <div key={f.title} className="rounded-2xl border border-slate-200 p-5 bg-slate-50/50">
-                <f.icon className="h-7 w-7 text-teal-700" />
-                <h3 className="mt-3 text-base font-bold text-slate-900">{f.title}</h3>
-                <p className="mt-1.5 text-sm text-slate-600">{f.desc}</p>
+              <div
+                key={f.title}
+                className="rounded-2xl border border-slate-200 p-6 bg-slate-50/60 hover:bg-white hover:shadow-md transition"
+              >
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700 border border-teal-100">
+                  <f.icon className="h-5 w-5" />
+                </div>
+                <h3 className="mt-4 text-base font-extrabold text-slate-900">{f.title}</h3>
+                <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{f.desc}</p>
               </div>
             ))}
           </div>
@@ -342,22 +810,27 @@ export default function HomePage() {
       </section>
 
       {/* SaaS Pricing in BDT */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <section id="pricing" className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <div className="text-center max-w-xl mx-auto">
-          <h2 className="text-2xl font-bold text-slate-900">
-            {isBn ? "সহজ ও সাশ্রয়ী SaaS প্যাকেজ" : "Simple SaaS Pricing for Schools"}
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            {isBn ? "সহজ ও সাশ্রয়ী SaaS প্যাকেজ" : "Simple SaaS Pricing in BDT"}
           </h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Transparent monthly billing in Bangladeshi Taka (৳)
+          <p className="mt-1.5 text-sm text-slate-600">
+            Scale from one pilot school to an entire district network
           </p>
         </div>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <div className="mt-9 grid gap-6 md:grid-cols-3">
           {[
             {
               plan: "Starter",
               price: "৳1,500",
               limit: "Up to 500 Students",
-              features: ["Student & Teacher ERP", "Daily Attendance", "Fee Receipts", "Public Notice Board"],
+              features: [
+                "Student & Teacher ERP",
+                "Daily Attendance",
+                "Fee Receipts",
+                "Public Notice Board",
+              ],
             },
             {
               plan: "Standard",
@@ -378,23 +851,23 @@ export default function HomePage() {
               features: [
                 "Multi-Shift & College Group Support",
                 "Income & Expense Ledger",
-                "Priority Cloudinary Media CDN",
+                "Cloudinary Media CDN",
                 "Custom Domain Ready",
               ],
             },
           ].map((p) => (
             <div
               key={p.plan}
-              className={`rounded-2xl p-6 border ${
+              className={`rounded-3xl p-7 border transition ${
                 p.popular
-                  ? "border-teal-700 bg-white shadow-lg ring-2 ring-teal-700/15"
-                  : "border-slate-200 bg-white"
+                  ? "border-teal-700 bg-white shadow-xl ring-2 ring-teal-700/15"
+                  : "border-slate-200 bg-white hover:shadow-md"
               }`}
             >
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-bold">{p.plan}</h3>
+                <h3 className="text-lg font-extrabold">{p.plan}</h3>
                 {p.popular && (
-                  <span className="rounded-full bg-teal-700 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                  <span className="rounded-full bg-teal-700 px-3 py-0.5 text-[11px] font-bold text-white">
                     Most Popular
                   </span>
                 )}
@@ -403,7 +876,7 @@ export default function HomePage() {
                 <span className="text-3xl font-extrabold text-slate-900">{p.price}</span>
                 <span className="text-xs text-slate-500">/month</span>
               </div>
-              <p className="mt-1 text-xs font-semibold text-teal-700">{p.limit}</p>
+              <p className="mt-1 text-xs font-bold text-teal-700">{p.limit}</p>
               <ul className="mt-5 space-y-2.5">
                 {p.features.map((ft) => (
                   <li key={ft} className="flex items-center gap-2 text-sm text-slate-700">
@@ -414,7 +887,7 @@ export default function HomePage() {
               </ul>
               <Link
                 href={`/register-school?plan=${p.plan.toUpperCase()}`}
-                className="mt-6 block w-full rounded-xl bg-teal-700 py-2.5 text-center text-xs font-bold text-white hover:bg-teal-800"
+                className="mt-6 block w-full rounded-xl bg-teal-700 py-3 text-center text-xs font-bold text-white hover:bg-teal-800 transition"
               >
                 Start with {p.plan}
               </Link>
@@ -422,6 +895,37 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* Footer */}
+      <footer className="border-t border-slate-200 bg-slate-900 text-slate-300">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 flex flex-wrap items-center justify-between gap-6">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-700 text-white">
+              <GraduationCap className="h-5 w-5 text-amber-300" />
+            </div>
+            <div>
+              <p className="text-sm font-extrabold text-white">ShikshaOS BD</p>
+              <p className="text-xs text-slate-400">
+                Multi-Tenant School Management SaaS • Dhaka, Bangladesh
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-5 text-xs">
+            <Link href="/school/dhaka-model-academy" className="hover:text-white">
+              Demo School Portal
+            </Link>
+            <Link href="/login" className="hover:text-white">
+              ERP Sign In
+            </Link>
+            <Link href="/register-school" className="hover:text-white">
+              Register School
+            </Link>
+            <span className="inline-flex items-center gap-1 text-teal-300">
+              <PhoneCall className="h-3.5 w-3.5" /> +880 1711-002244
+            </span>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

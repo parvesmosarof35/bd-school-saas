@@ -14,6 +14,8 @@ import {
   Award,
   CheckCircle2,
   Printer,
+  Camera,
+  ArrowLeft,
 } from "lucide-react";
 
 interface SchoolInfo {
@@ -102,13 +104,11 @@ export default function PublicSchoolPage() {
   const [studentCount, setStudentCount] = useState(0);
   const [loading, setLoading] = useState(true);
 
-  // Public result lookup
   const [selectedExam, setSelectedExam] = useState("");
   const [studentCode, setStudentCode] = useState("DMA-2026-1001");
   const [result, setResult] = useState<ResultData | null>(null);
   const [resultErr, setResultErr] = useState("");
 
-  // Online admission form
   const [admForm, setAdmForm] = useState({
     studentName: "",
     studentNameBn: "",
@@ -174,7 +174,7 @@ export default function PublicSchoolPage() {
       const data = await res.json();
       if (res.ok) {
         setAdmSuccess(
-          `Application submitted! Your Tracking No: ${data.admission.applicationNo}. We will contact ${admForm.guardianPhone}.`
+          `Application submitted! Tracking No: ${data.admission.applicationNo}. We will contact ${admForm.guardianPhone}.`
         );
         setAdmForm((p) => ({
           ...p,
@@ -212,48 +212,52 @@ export default function PublicSchoolPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      {/* Header */}
-      <header className="bg-teal-900 text-white no-print">
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            {school.logoUrl ? (
-              <img
-                src={school.logoUrl}
-                alt={school.name}
-                className="h-14 w-14 rounded-xl object-cover bg-white p-1"
-              />
-            ) : (
-              <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-white/15">
-                <GraduationCap className="h-8 w-8 text-amber-300" />
-              </div>
-            )}
+      {/* Top Bar */}
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur no-print">
+        <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <Link
+              href="/"
+              className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50"
+              title="Back to ShikshaOS SaaS"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </Link>
+            <img
+              src={school.logoUrl || "/images/emblem-dma.svg"}
+              alt={school.name}
+              className="h-10 w-10 rounded-xl border border-slate-200 bg-white p-0.5 object-contain"
+            />
             <div>
-              <h1 className="text-xl font-extrabold sm:text-2xl">{school.name}</h1>
-              <p className="text-sm text-teal-100">{school.nameBn}</p>
-              <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-teal-200">
-                <span>EIIN: {school.eiin}</span>
-                <span>• {school.board} Board</span>
-                <span>• Est. {school.establishedYear}</span>
-              </div>
+              <h1 className="text-sm sm:text-base font-extrabold text-slate-900">{school.name}</h1>
+              <p className="text-[11px] text-teal-700 font-semibold">
+                {school.nameBn} • EIIN: {school.eiin}
+              </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
             <a
+              href="#gallery"
+              className="hidden sm:inline-block rounded-xl px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100"
+            >
+              Campus
+            </a>
+            <a
               href="#result"
-              className="rounded-lg bg-white/10 px-3 py-2 text-xs font-semibold hover:bg-white/20"
+              className="rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
             >
               Results
             </a>
             <a
               href="#admission"
-              className="rounded-lg bg-amber-400 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-amber-300"
+              className="rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-extrabold text-slate-950 hover:bg-amber-300"
             >
               Online Admission
             </a>
             <Link
               href="/login"
-              className="rounded-lg bg-white px-3.5 py-2 text-xs font-bold text-teal-900 hover:bg-slate-100"
+              className="rounded-xl bg-teal-700 px-3.5 py-2 text-xs font-bold text-white hover:bg-teal-800"
             >
               ERP Login
             </Link>
@@ -261,10 +265,57 @@ export default function PublicSchoolPage() {
         </div>
       </header>
 
-      {/* Hero Info Bar */}
+      {/* Cinematic Campus Hero Banner */}
+      <section className="relative h-[320px] sm:h-[380px] overflow-hidden bg-teal-950 no-print">
+        <img
+          src={school.bannerUrl || "/images/hero-campus.jpg"}
+          alt={school.name}
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/20" />
+        <div className="absolute inset-0 mx-auto max-w-7xl px-4 sm:px-6 flex flex-col justify-end pb-8 text-white">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <img
+                src={school.logoUrl || "/images/emblem-dma.svg"}
+                alt={school.name}
+                className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl border-2 border-white bg-white p-1 shadow-xl"
+              />
+              <div>
+                <div className="flex flex-wrap gap-2 mb-1.5">
+                  <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-extrabold text-slate-950">
+                    EIIN: {school.eiin}
+                  </span>
+                  <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold backdrop-blur">
+                    {school.board} Board • Est. {school.establishedYear}
+                  </span>
+                </div>
+                <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">{school.name}</h2>
+                <p className="text-sm sm:text-base text-teal-200 font-medium">{school.nameBn}</p>
+              </div>
+            </div>
+            <div className="flex gap-3 text-center">
+              <div className="rounded-2xl bg-white/10 backdrop-blur px-4 py-2.5 border border-white/15">
+                <p className="text-lg font-extrabold">{studentCount}</p>
+                <p className="text-[10px] uppercase tracking-wider text-teal-200">Students</p>
+              </div>
+              <div className="rounded-2xl bg-white/10 backdrop-blur px-4 py-2.5 border border-white/15">
+                <p className="text-lg font-extrabold">{teachers.length}</p>
+                <p className="text-[10px] uppercase tracking-wider text-teal-200">Faculty</p>
+              </div>
+              <div className="rounded-2xl bg-white/10 backdrop-blur px-4 py-2.5 border border-white/15">
+                <p className="text-lg font-extrabold">{school.currentSession}</p>
+                <p className="text-[10px] uppercase tracking-wider text-teal-200">Session</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Strip */}
       <div className="border-b border-slate-200 bg-white no-print">
         <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-5">
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5 text-teal-700" />
               {school.address}
@@ -278,33 +329,39 @@ export default function PublicSchoolPage() {
               {school.email}
             </span>
           </div>
-          <div className="flex items-center gap-4 font-semibold text-teal-800">
-            <span>Session: {school.currentSession}</span>
-            <span>Active Students: {studentCount}</span>
-          </div>
+          <span className="font-bold text-teal-800">{school.schoolType}</span>
         </div>
       </div>
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-10">
         {/* Principal Message & Notice Board */}
         <div className="grid gap-6 lg:grid-cols-12 no-print">
-          <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
-              Principal&apos;s Message
-            </span>
-            <h2 className="mt-1 text-lg font-bold text-slate-900">{school.principalName}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              {school.principalMessage ||
-                "Dedicated to building strong moral foundations, scientific curiosity, and excellence in board examinations."}
-            </p>
-            <div className="mt-5 grid grid-cols-3 gap-2 pt-4 border-t border-slate-100 text-center">
+          <div className="lg:col-span-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-3.5 mb-4">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-700 to-emerald-900 text-xl font-extrabold text-white shadow">
+                  {school.principalName.charAt(0)}
+                </div>
+                <div>
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">
+                    Principal&apos;s Message
+                  </span>
+                  <h2 className="text-lg font-extrabold text-slate-900">{school.principalName}</h2>
+                </div>
+              </div>
+              <p className="text-sm leading-relaxed text-slate-600">
+                {school.principalMessage ||
+                  "Dedicated to building strong moral foundations, scientific curiosity, and excellence in board examinations."}
+              </p>
+            </div>
+            <div className="mt-6 grid grid-cols-3 gap-2 pt-4 border-t border-slate-100 text-center">
               <div className="rounded-xl bg-slate-50 p-2.5">
                 <p className="text-lg font-extrabold text-teal-700">{classes.length}</p>
                 <p className="text-[11px] text-slate-500">Classes</p>
               </div>
               <div className="rounded-xl bg-slate-50 p-2.5">
                 <p className="text-lg font-extrabold text-teal-700">{teachers.length}</p>
-                <p className="text-[11px] text-slate-500">Faculty</p>
+                <p className="text-[11px] text-slate-500">Teachers</p>
               </div>
               <div className="rounded-xl bg-slate-50 p-2.5">
                 <p className="text-lg font-extrabold text-teal-700">{studentCount}</p>
@@ -313,18 +370,21 @@ export default function PublicSchoolPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+              <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
                 <Bell className="h-5 w-5 text-amber-500" />
                 Notice Board (নোটিশ বোর্ড)
               </h2>
             </div>
             <div className="space-y-3">
               {notices.map((n) => (
-                <div key={n._id} className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+                <div
+                  key={n._id}
+                  className="rounded-2xl border border-slate-100 bg-slate-50/80 p-4 hover:bg-white hover:shadow-sm transition"
+                >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded bg-teal-100 px-2 py-0.5 text-[10px] font-bold text-teal-800">
+                    <span className="rounded-full bg-teal-100 px-2.5 py-0.5 text-[10px] font-bold text-teal-800">
                       {n.category}
                     </span>
                     <span className="text-xs text-slate-500">{n.publishDate}</span>
@@ -341,11 +401,44 @@ export default function PublicSchoolPage() {
           </div>
         </div>
 
+        {/* Campus Photo Gallery */}
+        <section id="gallery" className="space-y-4 no-print">
+          <div className="flex items-center gap-2">
+            <Camera className="h-5 w-5 text-teal-700" />
+            <h2 className="text-lg font-extrabold text-slate-900">
+              Campus & Learning Environment (ক্যাম্পাস গ্যালারি)
+            </h2>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { img: "/images/hero-campus.jpg", title: "Green Academic Campus" },
+              { img: "/images/smart-classroom.jpg", title: "Digital Smart Classroom" },
+              { img: "/images/library-study.jpg", title: "Modern Library & ICT Study" },
+              { img: "/images/bd-school-assembly.jpg", title: "Morning Assembly & Discipline" },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="group relative h-48 overflow-hidden rounded-2xl border border-slate-200 shadow-sm"
+              >
+                <img
+                  src={item.img}
+                  alt={item.title}
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                <p className="absolute bottom-3 left-3.5 text-xs font-bold text-white">
+                  {item.title}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Public Result Portal */}
-        <section id="result" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section id="result" className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-4 no-print">
             <div>
-              <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+              <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
                 <Award className="h-5 w-5 text-teal-700" />
                 Online Exam Result & Transcript Portal (ফলাফল অনুসন্ধান)
               </h2>
@@ -356,7 +449,7 @@ export default function PublicSchoolPage() {
             {result && (
               <button
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-bold hover:bg-slate-50"
               >
                 <Printer className="h-3.5 w-3.5" />
                 Print Marksheet
@@ -368,7 +461,7 @@ export default function PublicSchoolPage() {
             <select
               value={selectedExam}
               onChange={(e) => setSelectedExam(e.target.value)}
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
             >
               {exams.map((ex) => (
                 <option key={ex._id} value={ex._id}>
@@ -381,11 +474,11 @@ export default function PublicSchoolPage() {
               placeholder="Student ID (e.g. DMA-2026-1001)"
               value={studentCode}
               onChange={(e) => setStudentCode(e.target.value)}
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
             />
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2 text-sm font-bold text-white hover:bg-teal-800"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-800"
             >
               <Search className="h-4 w-4" />
               Check Result
@@ -395,14 +488,14 @@ export default function PublicSchoolPage() {
           {resultErr && <p className="mt-3 text-xs text-red-600">{resultErr}</p>}
 
           {result && (
-            <div className="mt-6 rounded-xl border border-slate-300 p-5 bg-white">
+            <div className="mt-6 rounded-2xl border-2 border-slate-800 p-6 bg-white">
               <div className="text-center border-b border-slate-200 pb-3 mb-4">
                 <h3 className="text-lg font-extrabold text-slate-900">{school.name}</h3>
                 <p className="text-xs text-slate-600">
                   EIIN: {school.eiin} • {school.board} Board • Academic Transcript
                 </p>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs mb-4 bg-slate-50 p-3 rounded-lg">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs mb-4 bg-slate-50 p-3.5 rounded-xl">
                 <div>
                   <span className="text-slate-500">Student:</span>{" "}
                   <strong className="text-slate-900">{result.studentName}</strong>
@@ -431,29 +524,29 @@ export default function PublicSchoolPage() {
                 <table className="w-full text-xs border-collapse">
                   <thead>
                     <tr className="bg-slate-100 text-left">
-                      <th className="p-2 border border-slate-200">Code</th>
-                      <th className="p-2 border border-slate-200">Subject</th>
-                      <th className="p-2 border border-slate-200">CQ</th>
-                      <th className="p-2 border border-slate-200">MCQ</th>
-                      <th className="p-2 border border-slate-200">Practical</th>
-                      <th className="p-2 border border-slate-200">Total</th>
-                      <th className="p-2 border border-slate-200">Grade</th>
-                      <th className="p-2 border border-slate-200">GP</th>
+                      <th className="p-2.5 border border-slate-200">Code</th>
+                      <th className="p-2.5 border border-slate-200">Subject</th>
+                      <th className="p-2.5 border border-slate-200">CQ</th>
+                      <th className="p-2.5 border border-slate-200">MCQ</th>
+                      <th className="p-2.5 border border-slate-200">Practical</th>
+                      <th className="p-2.5 border border-slate-200">Total</th>
+                      <th className="p-2.5 border border-slate-200">Grade</th>
+                      <th className="p-2.5 border border-slate-200">GP</th>
                     </tr>
                   </thead>
                   <tbody>
                     {result.marks.map((m) => (
                       <tr key={m.subjectCode}>
-                        <td className="p-2 border border-slate-200">{m.subjectCode}</td>
-                        <td className="p-2 border border-slate-200 font-semibold">{m.subjectName}</td>
-                        <td className="p-2 border border-slate-200">{m.cq}</td>
-                        <td className="p-2 border border-slate-200">{m.mcq}</td>
-                        <td className="p-2 border border-slate-200">{m.practical}</td>
-                        <td className="p-2 border border-slate-200 font-bold">
+                        <td className="p-2.5 border border-slate-200">{m.subjectCode}</td>
+                        <td className="p-2.5 border border-slate-200 font-semibold">{m.subjectName}</td>
+                        <td className="p-2.5 border border-slate-200">{m.cq}</td>
+                        <td className="p-2.5 border border-slate-200">{m.mcq}</td>
+                        <td className="p-2.5 border border-slate-200">{m.practical}</td>
+                        <td className="p-2.5 border border-slate-200 font-bold">
                           {m.totalObtained}/{m.maxMarks}
                         </td>
-                        <td className="p-2 border border-slate-200 font-bold">{m.letterGrade}</td>
-                        <td className="p-2 border border-slate-200">{m.gradePoint.toFixed(2)}</td>
+                        <td className="p-2.5 border border-slate-200 font-bold">{m.letterGrade}</td>
+                        <td className="p-2.5 border border-slate-200">{m.gradePoint.toFixed(2)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -465,20 +558,20 @@ export default function PublicSchoolPage() {
 
         {/* Teachers Directory & Online Admission */}
         <div className="grid gap-6 lg:grid-cols-12 no-print">
-          <section className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 mb-4">
+          <section className="lg:col-span-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 mb-4">
               <Users className="h-5 w-5 text-teal-700" />
               Faculty & Teachers
             </h2>
             <div className="space-y-3">
               {teachers.slice(0, 6).map((t) => (
-                <div key={t._id} className="flex items-center gap-3 rounded-xl border border-slate-100 p-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-50 text-sm font-bold text-teal-800 shrink-0">
+                <div key={t._id} className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50/70 p-3">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-700 text-sm font-extrabold text-white shrink-0">
                     {t.name.charAt(0)}
                   </div>
                   <div className="min-w-0">
                     <p className="text-sm font-bold text-slate-900 truncate">{t.name}</p>
-                    <p className="text-xs text-teal-700 font-medium">{t.designation}</p>
+                    <p className="text-xs text-teal-700 font-semibold">{t.designation}</p>
                     <p className="text-[11px] text-slate-500 truncate">
                       {t.subjectSpecialty || t.qualification}
                     </p>
@@ -488,8 +581,8 @@ export default function PublicSchoolPage() {
             </div>
           </section>
 
-          <section id="admission" className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-bold text-slate-900 mb-1">
+          <section id="admission" className="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 className="text-lg font-extrabold text-slate-900 mb-1">
               Online Admission Application (অনলাইন ভর্তি আবেদন)
             </h2>
             <p className="text-xs text-slate-500 mb-4">
@@ -509,18 +602,18 @@ export default function PublicSchoolPage() {
                 placeholder="Student Full Name (English)*"
                 value={admForm.studentName}
                 onChange={(e) => setAdmForm({ ...admForm, studentName: e.target.value })}
-                className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
               />
               <input
                 placeholder="শিক্ষার্থীর নাম (বাংলায়)"
                 value={admForm.studentNameBn}
                 onChange={(e) => setAdmForm({ ...admForm, studentNameBn: e.target.value })}
-                className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
               />
               <select
                 value={admForm.desiredClassId}
                 onChange={(e) => setAdmForm({ ...admForm, desiredClassId: e.target.value })}
-                className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
               >
                 {classes.map((c) => (
                   <option key={c._id} value={c._id}>
@@ -531,7 +624,7 @@ export default function PublicSchoolPage() {
               <select
                 value={admForm.shift}
                 onChange={(e) => setAdmForm({ ...admForm, shift: e.target.value })}
-                className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
               >
                 <option value="Morning">Morning Shift</option>
                 <option value="Day">Day Shift</option>
@@ -541,39 +634,39 @@ export default function PublicSchoolPage() {
                 placeholder="Father's Name*"
                 value={admForm.fatherName}
                 onChange={(e) => setAdmForm({ ...admForm, fatherName: e.target.value })}
-                className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
               />
               <input
                 required
                 placeholder="Mother's Name*"
                 value={admForm.motherName}
                 onChange={(e) => setAdmForm({ ...admForm, motherName: e.target.value })}
-                className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
               />
               <input
                 required
                 placeholder="Guardian Mobile (01XXXXXXXXX)*"
                 value={admForm.guardianPhone}
                 onChange={(e) => setAdmForm({ ...admForm, guardianPhone: e.target.value })}
-                className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
               />
               <input
                 type="date"
                 value={admForm.dob}
                 onChange={(e) => setAdmForm({ ...admForm, dob: e.target.value })}
-                className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
               />
               <input
                 required
                 placeholder="Present Address*"
                 value={admForm.address}
                 onChange={(e) => setAdmForm({ ...admForm, address: e.target.value })}
-                className="sm:col-span-2 rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="sm:col-span-2 rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
               />
               <button
                 type="submit"
                 disabled={admLoading}
-                className="sm:col-span-2 rounded-xl bg-teal-700 py-2.5 text-sm font-bold text-white hover:bg-teal-800 disabled:opacity-60"
+                className="sm:col-span-2 rounded-xl bg-teal-700 py-3 text-sm font-bold text-white hover:bg-teal-800 disabled:opacity-60"
               >
                 {admLoading ? "Submitting..." : "Submit Online Admission"}
               </button>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="ctgGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="goldCtg" x1="20" y1="20" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#ctgGrad)"/>
+  <circle cx="64" cy="64" r="44" fill="#ffffff" fill-opacity="0.08" stroke="url(#goldCtg)" stroke-width="3"/>
+  <path d="M72 34C58 34 46 46 46 60C46 74 58 86 72 86C61 82 56 72 56 60C56 48 61 38 72 34Z" fill="url(#goldCtg)"/>
+  <path d="M42 82C50 77 57 77 64 82C71 77 78 77 86 82V68C78 63 71 63 64 68C57 63 50 63 42 68V82Z" fill="#ffffff"/>
+</svg>

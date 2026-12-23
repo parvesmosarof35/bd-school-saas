@@ -92,9 +92,11 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const SidebarContent = (
     <div className="flex h-full flex-col bg-slate-900 text-slate-100">
       <div className="flex items-center gap-2.5 px-5 py-4 border-b border-slate-800">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white">
-          <GraduationCap className="h-5 w-5" />
-        </div>
+        <img
+          src="/images/emblem-dma.svg"
+          alt="Crest"
+          className="h-9 w-9 rounded-xl bg-white p-0.5 shrink-0"
+        />
         <div className="min-w-0">
           <p className="text-sm font-bold truncate">{t.brand}</p>
           <p className="text-[11px] text-slate-400 truncate">

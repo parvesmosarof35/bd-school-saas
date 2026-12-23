@@ -18,7 +18,9 @@ export async function GET(req: NextRequest) {
     // Public list of schools (for landing page / school directory) when ?public=1
     if (req.nextUrl.searchParams.get("public") === "1") {
       const schools = await School.find({ status: "ACTIVE" })
-        .select("name nameBn slug eiin board schoolType division district logoUrl bannerUrl currentSession")
+        .select(
+          "name nameBn slug eiin board schoolType district address principalName establishedYear logoUrl bannerUrl currentSession"
+        )
         .sort({ createdAt: 1 })
         .lean();
       return NextResponse.json({ schools });
