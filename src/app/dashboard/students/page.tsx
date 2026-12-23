@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import { Plus, Search, IdCard, Printer, Trash2, X } from "lucide-react";
+import Link from "next/link";
+import { Plus, Search, IdCard, Printer, Trash2, X, Eye } from "lucide-react";
 import { DashboardShell } from "@/components/DashboardShell";
 import { useApp } from "@/components/AppProvider";
 import { CloudinaryUpload } from "@/components/CloudinaryUpload";
@@ -13,6 +14,7 @@ interface StudentItem {
   rollNo: number;
   name: string;
   nameBn?: string;
+  gender?: string;
   classId: string;
   className: string;
   section: string;
@@ -184,23 +186,24 @@ export default function StudentsPage() {
               {students.map((st) => (
                 <tr key={st._id} className="hover:bg-slate-50/70">
                   <td className="p-3.5">
-                    <div className="flex items-center gap-2.5">
-                      {st.photoUrl ? (
-                        <img
-                          src={st.photoUrl}
-                          alt={st.name}
-                          className="h-9 w-9 rounded-full object-cover border"
-                        />
-                      ) : (
-                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-teal-100 text-xs font-bold text-teal-800">
-                          {st.name.charAt(0)}
-                        </div>
-                      )}
+                    <Link href={`/dashboard/students/${st._id}`} className="flex items-center gap-2.5 group">
+                      <img
+                        src={
+                          st.photoUrl ||
+                          (st.gender === "Female"
+                            ? "/images/avatars/student-girl-1.svg"
+                            : "/images/avatars/student-boy-1.svg")
+                        }
+                        alt={st.name}
+                        className="h-10 w-10 rounded-xl object-cover border border-slate-200 bg-slate-50"
+                      />
                       <div>
-                        <p className="font-bold text-slate-900">{st.name}</p>
+                        <p className="font-bold text-slate-900 group-hover:text-teal-700 group-hover:underline">
+                          {st.name}
+                        </p>
                         <p className="text-[11px] text-slate-500">{st.nameBn || st.bloodGroup}</p>
                       </div>
-                    </div>
+                    </Link>
                   </td>
                   <td className="p-3.5">
                     <p className="font-mono font-bold text-teal-800">{st.studentId}</p>
@@ -227,6 +230,12 @@ export default function StudentsPage() {
                     )}
                   </td>
                   <td className="p-3.5 text-right space-x-2">
+                    <Link
+                      href={`/dashboard/students/${st._id}`}
+                      className="inline-flex items-center gap-1 rounded-lg bg-teal-50 border border-teal-200 px-2.5 py-1 text-[11px] font-bold text-teal-800 hover:bg-teal-100"
+                    >
+                      <Eye className="h-3.5 w-3.5" /> Profile
+                    </Link>
                     <button
                       onClick={() => setIdCardStudent(st)}
                       className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"

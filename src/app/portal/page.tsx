@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Award, CreditCard, Bell, Clock, GraduationCap } from "lucide-react";
+import Link from "next/link";
+import { Award, CreditCard, Bell, Clock, GraduationCap, MessageSquare } from "lucide-react";
 import { DashboardShell } from "@/components/DashboardShell";
 import { useApp } from "@/components/AppProvider";
 import { formatBDT } from "@/lib/bd-grading";
@@ -84,9 +85,14 @@ export default function StudentPortalPage() {
         {student && (
           <div className="rounded-2xl bg-gradient-to-r from-teal-800 to-emerald-800 p-6 text-white flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15">
-                <GraduationCap className="h-8 w-8 text-amber-300" />
-              </div>
+              <img
+                src={
+                  (student as { photoUrl?: string }).photoUrl ||
+                  "/images/avatars/student-boy-1.svg"
+                }
+                alt={student.name}
+                className="h-16 w-16 rounded-2xl border-2 border-white bg-white object-cover shadow"
+              />
               <div>
                 <h1 className="text-xl font-extrabold">{student.name}</h1>
                 <p className="text-xs text-teal-100">
@@ -94,9 +100,17 @@ export default function StudentPortalPage() {
                 </p>
               </div>
             </div>
-            <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
-              {student.shift} Shift
-            </span>
+            <div className="flex items-center gap-2">
+              <Link
+                href="/dashboard/classroom"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-extrabold text-slate-950 hover:bg-amber-300"
+              >
+                <MessageSquare className="h-4 w-4" /> Class Homework & Discussion
+              </Link>
+              <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
+                {student.shift} Shift
+              </span>
+            </div>
           </div>
         )}
 

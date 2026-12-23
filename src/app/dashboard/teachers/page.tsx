@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import { Plus, Trash2, X } from "lucide-react";
+import Link from "next/link";
+import { Plus, Trash2, X, Eye } from "lucide-react";
 import { DashboardShell } from "@/components/DashboardShell";
 import { useApp } from "@/components/AppProvider";
 import { CloudinaryUpload } from "@/components/CloudinaryUpload";
@@ -119,19 +120,24 @@ export default function TeachersPage() {
               {teachers.map((t) => (
                 <tr key={t._id}>
                   <td className="p-3.5">
-                    <div className="flex items-center gap-2.5">
-                      {t.photoUrl ? (
-                        <img src={t.photoUrl} alt={t.name} className="h-9 w-9 rounded-full object-cover" />
-                      ) : (
-                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-800">
-                          {t.name.charAt(0)}
-                        </div>
-                      )}
+                    <Link href={`/dashboard/teachers/${t._id}`} className="flex items-center gap-2.5 group">
+                      <img
+                        src={
+                          t.photoUrl ||
+                          (t.name.match(/Farhana|Nusrat|Tasnim|Salma/i)
+                            ? "/images/avatars/teacher-female.svg"
+                            : "/images/avatars/teacher-male.svg")
+                        }
+                        alt={t.name}
+                        className="h-10 w-10 rounded-xl object-cover border border-slate-200 bg-slate-50"
+                      />
                       <div>
-                        <p className="font-bold text-slate-900">{t.name}</p>
+                        <p className="font-bold text-slate-900 group-hover:text-teal-700 group-hover:underline">
+                          {t.name}
+                        </p>
                         <p className="font-mono text-[11px] text-teal-700">{t.employeeId}</p>
                       </div>
-                    </div>
+                    </Link>
                   </td>
                   <td className="p-3.5">
                     <p className="font-semibold">{t.designation}</p>
@@ -146,7 +152,13 @@ export default function TeachersPage() {
                     <p className="text-slate-500">{t.email}</p>
                   </td>
                   <td className="p-3.5 font-bold text-slate-900">{formatBDT(t.monthlySalary)}</td>
-                  <td className="p-3.5 text-right">
+                  <td className="p-3.5 text-right space-x-2">
+                    <Link
+                      href={`/dashboard/teachers/${t._id}`}
+                      className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 border border-indigo-200 px-2.5 py-1 text-[11px] font-bold text-indigo-800 hover:bg-indigo-100"
+                    >
+                      <Eye className="h-3.5 w-3.5" /> Profile
+                    </Link>
                     <button onClick={() => handleDelete(t._id)} className="text-rose-600">
                       <Trash2 className="h-4 w-4 inline" />
                     </button>

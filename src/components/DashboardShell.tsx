@@ -20,6 +20,7 @@ import {
   Menu,
   X,
   GraduationCap,
+  MessageSquare,
 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 
@@ -74,9 +75,13 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       ? [{ href: "/super-admin", label: t.superAdmin, icon: Building2 }]
       : []),
     ...(user.role === "STUDENT" || user.role === "PARENT"
-      ? [{ href: "/portal", label: t.studentPortal, icon: GraduationCap }]
+      ? [
+          { href: "/portal", label: t.studentPortal, icon: GraduationCap },
+          { href: "/dashboard/classroom", label: t.classroom, icon: MessageSquare },
+        ]
       : [
           { href: "/dashboard", label: t.dashboard, icon: LayoutDashboard },
+          { href: "/dashboard/classroom", label: t.classroom, icon: MessageSquare },
           { href: "/dashboard/academics", label: t.academics, icon: BookOpen },
           { href: "/dashboard/students", label: t.students, icon: Users },
           { href: "/dashboard/admissions", label: t.admissions, icon: UserCheck },

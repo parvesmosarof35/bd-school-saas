@@ -564,9 +564,18 @@ export function PublicSchoolClient({
                     key={t._id}
                     className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50/70 p-3"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-800 text-sm font-extrabold text-white shrink-0">
-                      {t.name.charAt(0)}
-                    </div>
+                    <Image
+                      src={
+                        t.photoUrl ||
+                        (t.name.match(/Farhana|Nusrat|Tasnim|Salma/i)
+                          ? "/images/avatars/teacher-female.svg"
+                          : "/images/avatars/teacher-male.svg")
+                      }
+                      alt={t.name}
+                      width={44}
+                      height={44}
+                      className="h-11 w-11 rounded-xl object-cover border border-slate-200 bg-white shrink-0"
+                    />
                     <div className="min-w-0">
                       <p className="text-sm font-bold text-slate-900 truncate">{t.name}</p>
                       <p className="text-xs text-teal-800 font-semibold">{t.designation}</p>

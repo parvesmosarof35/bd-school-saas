@@ -11,6 +11,7 @@ import { Exam, ExamMark } from "@/models/Exam";
 import { FeeInvoice, LedgerEntry } from "@/models/Fee";
 import { Notice } from "@/models/Notice";
 import { Admission } from "@/models/Admission";
+import { Homework, StudyMaterial, LeaveRequest, ClassMessage } from "@/models/Classroom";
 
 let seedingPromise: Promise<void> | null = null;
 
@@ -141,6 +142,7 @@ export async function ensureSeeded(): Promise<void> {
         joiningDate: "2016-02-01",
         monthlySalary: 38000,
         bloodGroup: "A+",
+        photoUrl: "/images/avatars/teacher-female.svg",
       },
       {
         schoolId: dma._id,
@@ -525,6 +527,7 @@ export async function ensureSeeded(): Promise<void> {
         guardianPhone: "01711-234561",
         guardianEmail: "student@dhakamodel.edu.bd",
         presentAddress: "42/B Jigatola, Dhanmondi, Dhaka",
+        photoUrl: "/images/avatars/student-boy-1.svg",
         monthlyFee: 1800,
         waiverPercent: 0,
       },
@@ -548,6 +551,7 @@ export async function ensureSeeded(): Promise<void> {
         motherName: "Salma Akter",
         guardianPhone: "01812-345672",
         presentAddress: "18 Kalabagan 1st Lane, Dhaka",
+        photoUrl: "/images/avatars/student-girl-1.svg",
         monthlyFee: 1800,
         waiverPercent: 25,
       },
@@ -1033,7 +1037,75 @@ export async function ensureSeeded(): Promise<void> {
       },
     ]);
 
-    // 13. Pending Online Admissions
+    // 13. Classroom Collaboration Seed (Homework, Study Materials, Discussion, Leave)
+    await Homework.create({
+      schoolId: dma._id,
+      classId: cls10._id,
+      className: "Class 10",
+      section: "Science-A",
+      subjectName: "Higher Mathematics",
+      title: "Chapter 8: Trigonometry Exercise 8.2 (Q1 to Q10)",
+      description:
+        "Solve all ten problems in your math notebook and upload a clear photo of your solution or write key steps here.",
+      dueDate: "2026-12-28",
+      teacherName: "Farhana Yasmin",
+      submissions: [
+        {
+          studentId: dmaStudents[0]._id,
+          studentCode: dmaStudents[0].studentId,
+          studentName: dmaStudents[0].name,
+          note: "Completed Q1–Q10. Uploaded neat solutions for review.",
+          status: "CHECKED",
+          teacherFeedback: "Excellent step-by-step derivations!",
+        },
+      ],
+    });
+
+    await StudyMaterial.create({
+      schoolId: dma._id,
+      classId: cls10._id,
+      className: "Class 10",
+      subjectName: "Physics",
+      title: "Laws of Motion & Momentum — Formula Sheet",
+      materialType: "LECTURE_NOTE",
+      description: "Important SSC board CQ & MCQ formulas and solved numerical examples.",
+      uploadedBy: "Dr. Shafiqul Haque",
+    });
+
+    await ClassMessage.create({
+      schoolId: dma._id,
+      classId: cls10._id,
+      className: "Class 10",
+      subjectName: "Mathematics",
+      authorName: "Farhana Yasmin",
+      authorRole: "TEACHER",
+      topic: "Extra Revision Session for SSC Test Exam",
+      message:
+        "Dear Class 10 students & guardians, we will have a trigonometry & geometry problem-solving session this Thursday at 2:00 PM. Feel free to post your tough questions in replies below!",
+      replies: [
+        {
+          authorName: "Ayman Sadiq",
+          authorRole: "STUDENT",
+          message: "Ma'am, could you please cover Question 9 from Exercise 8.2 as well?",
+        },
+      ],
+    });
+
+    await LeaveRequest.create({
+      schoolId: dma._id,
+      studentId: dmaStudents[2]._id,
+      studentCode: dmaStudents[2].studentId,
+      studentName: dmaStudents[2].name,
+      className: "Class 10",
+      section: "Science-A",
+      fromDate: today,
+      toDate: today,
+      reason: "Mild seasonal fever (Guardian informed class teacher)",
+      status: "APPROVED",
+      reviewedBy: "Farhana Yasmin",
+    });
+
+    // 14. Pending Online Admissions
     await Admission.create([
       {
         schoolId: dma._id,
