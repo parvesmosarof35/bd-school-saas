@@ -104,7 +104,43 @@ export default function TeachersPage() {
           </button>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white overflow-x-auto shadow-sm">
+        {/* Mobile Card View */}
+        <div className="space-y-3 md:hidden">
+          {teachers.map((t) => (
+            <div key={t._id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
+              <Link href={`/dashboard/teachers/${t._id}`} className="flex items-center gap-3">
+                <img
+                  src={
+                    t.photoUrl ||
+                    (t.name.match(/Farhana|Nusrat|Tasnim|Salma/i)
+                      ? "/images/avatars/teacher-female.svg"
+                      : "/images/avatars/teacher-male.svg")
+                  }
+                  alt={t.name}
+                  className="h-12 w-12 rounded-xl object-cover border border-slate-200 bg-slate-50 shrink-0"
+                />
+                <div className="min-w-0">
+                  <p className="font-extrabold text-sm text-slate-900 truncate">{t.name}</p>
+                  <p className="text-xs text-teal-700 font-semibold">{t.designation}</p>
+                  <p className="text-[11px] font-mono text-slate-500">{t.employeeId}</p>
+                </div>
+              </Link>
+              <div className="flex justify-between text-xs bg-slate-50 rounded-xl p-2.5">
+                <span>{t.phone}</span>
+                <strong className="text-teal-800">{formatBDT(t.monthlySalary)}</strong>
+              </div>
+              <Link
+                href={`/dashboard/teachers/${t._id}`}
+                className="block w-full rounded-xl bg-indigo-700 py-2 text-center text-xs font-bold text-white"
+              >
+                View 360° Profile
+              </Link>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden md:block rounded-2xl border border-slate-200 bg-white overflow-x-auto shadow-sm">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
               <tr>

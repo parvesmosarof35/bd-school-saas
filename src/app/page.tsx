@@ -23,6 +23,8 @@ import {
   MapPin,
   PhoneCall,
   Layers,
+  Menu,
+  X,
 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 
@@ -51,6 +53,7 @@ export default function HomePage() {
   const [previewTab, setPreviewTab] = useState<"transcript" | "receipt" | "idcard" | "attendance">(
     "transcript"
   );
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     fetch("/api/schools?public=1")
@@ -137,25 +140,83 @@ export default function HomePage() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setLang(isBn ? "en" : "bn")}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+              aria-label="Toggle language"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 sm:px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
             >
               <Globe className="h-3.5 w-3.5 text-teal-700" />
-              {isBn ? "English" : "বাংলা"}
+              <span>{isBn ? "EN" : "বাংলা"}</span>
             </button>
             <Link
               href="/login"
-              className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+              className="hidden sm:inline-block rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
             >
               {isBn ? "লগইন" : "Sign In"}
             </Link>
             <Link
               href="/register-school"
-              className="rounded-xl bg-teal-700 px-4 py-2 text-xs font-bold text-white shadow-sm shadow-teal-900/20 hover:bg-teal-800 transition"
+              className="hidden sm:inline-block rounded-xl bg-teal-700 px-4 py-2 text-xs font-bold text-white shadow-sm shadow-teal-900/20 hover:bg-teal-800 transition"
             >
               {isBn ? "স্কুল নিবন্ধন" : "Launch School"}
             </Link>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle mobile menu"
+              className="md:hidden rounded-xl border border-slate-200 bg-white p-2 text-slate-700"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
         </div>
+
+        {/* Mobile Dropdown Navigation */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-3 shadow-lg">
+            <div className="grid grid-cols-2 gap-2 text-xs font-semibold text-slate-700">
+              <a
+                href="#campus"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-xl bg-slate-50 px-3 py-2.5"
+              >
+                {isBn ? "ক্যাম্পাস" : "Campus Life"}
+              </a>
+              <a
+                href="#preview"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-xl bg-slate-50 px-3 py-2.5"
+              >
+                {isBn ? "সিস্টেম প্রিভিউ" : "ERP Preview"}
+              </a>
+              <a
+                href="#schools"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-xl bg-slate-50 px-3 py-2.5"
+              >
+                {isBn ? "সক্রিয় স্কুল" : "Live Schools"}
+              </a>
+              <a
+                href="#pricing"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-xl bg-slate-50 px-3 py-2.5"
+              >
+                {isBn ? "প্যাকেজ" : "Pricing"}
+              </a>
+            </div>
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              <Link
+                href="/login"
+                className="rounded-xl border border-slate-300 py-2.5 text-center text-xs font-bold text-slate-800"
+              >
+                {isBn ? "লগইন" : "Sign In"}
+              </Link>
+              <Link
+                href="/register-school"
+                className="rounded-xl bg-teal-700 py-2.5 text-center text-xs font-bold text-white"
+              >
+                {isBn ? "স্কুল নিবন্ধন" : "Launch School"}
+              </Link>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Editorial Hero Section with Campus Photography & Floating UI Cards */}
@@ -287,7 +348,7 @@ export default function HomePage() {
 
             {/* Right Visual Showcase with Real Campus Photography */}
             <div className="lg:col-span-6 relative">
-              <div className="relative h-[360px] sm:h-[430px] rounded-3xl overflow-hidden border border-white/20 shadow-2xl bg-slate-900">
+              <div className="relative h-[280px] sm:h-[430px] rounded-3xl overflow-hidden border border-white/20 shadow-2xl bg-slate-900">
                 <Image
                   src="/images/hero-campus.jpg"
                   alt="Bangladeshi School Campus"
@@ -512,24 +573,24 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-2 mb-6">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-2 mb-6">
             {[
               { id: "transcript", label: "NCTB GPA Marksheet", icon: Award },
-              { id: "receipt", label: "bKash / Nagad Fee Receipt", icon: Receipt },
-              { id: "idcard", label: "Digital Student ID Card", icon: IdCard },
-              { id: "attendance", label: "Daily Attendance Sheet", icon: ClipboardCheck },
+              { id: "receipt", label: "bKash Fee Receipt", icon: Receipt },
+              { id: "idcard", label: "Digital ID Card", icon: IdCard },
+              { id: "attendance", label: "Daily Attendance", icon: ClipboardCheck },
             ].map((t) => (
               <button
                 key={t.id}
                 onClick={() => setPreviewTab(t.id as typeof previewTab)}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition ${
+                className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold transition ${
                   previewTab === t.id
                     ? "bg-teal-700 text-white shadow-sm"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                 }`}
               >
-                <t.icon className="h-4 w-4" />
-                {t.label}
+                <t.icon className="h-4 w-4 shrink-0" />
+                <span className="truncate">{t.label}</span>
               </button>
             ))}
           </div>

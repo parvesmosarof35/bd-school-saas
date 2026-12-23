@@ -169,8 +169,57 @@ export default function StudentsPage() {
           </select>
         </div>
 
-        {/* Table */}
-        <div className="rounded-2xl border border-slate-200 bg-white overflow-x-auto shadow-sm no-print">
+        {/* Mobile Card View */}
+        <div className="space-y-3 md:hidden no-print">
+          {students.map((st) => (
+            <div key={st._id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
+              <div className="flex items-center justify-between gap-3">
+                <Link href={`/dashboard/students/${st._id}`} className="flex items-center gap-3 min-w-0">
+                  <img
+                    src={
+                      st.photoUrl ||
+                      (st.gender === "Female"
+                        ? "/images/avatars/student-girl-1.svg"
+                        : "/images/avatars/student-boy-1.svg")
+                    }
+                    alt={st.name}
+                    className="h-12 w-12 rounded-xl object-cover border border-slate-200 bg-slate-50 shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <p className="font-extrabold text-sm text-slate-900 truncate">{st.name}</p>
+                    <p className="text-xs font-mono font-bold text-teal-800">
+                      {st.studentId} • Roll #{st.rollNo}
+                    </p>
+                  </div>
+                </Link>
+                <span className="rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-bold text-slate-700 shrink-0">
+                  {formatBDT(st.monthlyFee)}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 bg-slate-50 rounded-xl p-2.5">
+                <span>{st.className} ({st.section})</span>
+                <span>{st.guardianPhone}</span>
+              </div>
+              <div className="flex gap-2">
+                <Link
+                  href={`/dashboard/students/${st._id}`}
+                  className="flex-1 rounded-xl bg-teal-700 py-2 text-center text-xs font-bold text-white"
+                >
+                  Open Profile
+                </Link>
+                <button
+                  onClick={() => setIdCardStudent(st)}
+                  className="flex-1 rounded-xl border border-slate-300 py-2 text-xs font-bold text-slate-700"
+                >
+                  ID Card
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden md:block rounded-2xl border border-slate-200 bg-white overflow-x-auto shadow-sm no-print">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
               <tr>

@@ -185,11 +185,11 @@ export function PublicSchoolClient({
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur no-print">
         <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
             <Link
               href="/"
               aria-label="Back to ShikshaOS SaaS Home"
-              className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50"
+              className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 shrink-0"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
@@ -198,47 +198,47 @@ export function PublicSchoolClient({
               alt={`${school.name} Crest`}
               width={40}
               height={40}
-              className="h-10 w-10 rounded-xl border border-slate-200 bg-white p-0.5 object-contain"
+              className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-slate-200 bg-white p-0.5 object-contain shrink-0"
             />
-            <div>
-              <p className="text-sm sm:text-base font-extrabold text-slate-900">{school.name}</p>
-              <p className="text-[11px] text-teal-800 font-semibold">
+            <div className="min-w-0">
+              <p className="text-xs sm:text-base font-extrabold text-slate-900 truncate">{school.name}</p>
+              <p className="text-[10px] sm:text-[11px] text-teal-800 font-semibold truncate">
                 {school.nameBn} • EIIN: {school.eiin}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <a
-              href="#gallery"
-              className="hidden sm:inline-block rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
-            >
-              Campus
-            </a>
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <a
               href="#result"
-              className="rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              className="hidden sm:inline-block rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
             >
               Results
             </a>
             <a
               href="#admission"
-              className="rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-extrabold text-slate-950 hover:bg-amber-300"
+              className="rounded-xl bg-amber-400 px-3 py-2 text-xs font-extrabold text-slate-950 hover:bg-amber-300"
             >
-              Online Admission
+              Admission
             </a>
             <Link
               href="/login"
-              className="rounded-xl bg-teal-800 px-3.5 py-2 text-xs font-bold text-white hover:bg-teal-900"
+              className="rounded-xl bg-teal-800 px-3 py-2 text-xs font-bold text-white hover:bg-teal-900"
             >
-              ERP Login
+              Login
             </Link>
           </div>
+        </div>
+        {/* Mobile Quick Anchor Bar */}
+        <div className="sm:hidden flex items-center gap-2 overflow-x-auto no-scrollbar border-t border-slate-100 px-4 py-2 text-[11px] font-bold text-slate-700">
+          <a href="#gallery" className="shrink-0 rounded-full bg-slate-100 px-3 py-1">Campus</a>
+          <a href="#result" className="shrink-0 rounded-full bg-teal-50 text-teal-800 px-3 py-1">Check Result</a>
+          <a href="#admission" className="shrink-0 rounded-full bg-amber-50 text-amber-900 px-3 py-1">Apply Online</a>
         </div>
       </header>
 
       <main>
-        <section className="relative h-[320px] sm:h-[380px] overflow-hidden bg-teal-950 no-print">
+        <section className="relative min-h-[290px] sm:h-[380px] overflow-hidden bg-teal-950 no-print flex items-end">
           <Image
             src={school.bannerUrl || "/images/hero-campus.jpg"}
             alt={`${school.name} Campus`}

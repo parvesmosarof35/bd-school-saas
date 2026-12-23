@@ -258,8 +258,48 @@ export default function ExamsPage() {
           )}
         </div>
 
+        {/* Mobile Card View */}
+        <div className="space-y-3 md:hidden no-print">
+          {students.map((st) => {
+            const res = results.find((r) => r.studentId === st._id);
+            return (
+              <div key={st._id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-2.5 text-xs">
+                <div className="flex justify-between items-center">
+                  <div>
+                    <p className="text-sm font-extrabold text-slate-900">
+                      #{st.rollNo} • {st.name}
+                    </p>
+                    <p className="font-mono text-[11px] text-slate-500">{st.studentId}</p>
+                  </div>
+                  {res && (
+                    <span className="rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 font-extrabold text-teal-800">
+                      GPA {res.gpa.toFixed(2)} ({res.overallGrade})
+                    </span>
+                  )}
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => openMarksEntry(st)}
+                    className="flex-1 rounded-xl border border-slate-300 py-2 font-bold text-slate-700"
+                  >
+                    Enter Marks
+                  </button>
+                  {res && (
+                    <button
+                      onClick={() => setPrintTranscript(res)}
+                      className="flex-1 rounded-xl bg-teal-700 py-2 font-bold text-white"
+                    >
+                      Marksheet
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
         {/* Tabulation & Student Marks List */}
-        <div className="rounded-2xl border border-slate-200 bg-white overflow-x-auto shadow-sm no-print">
+        <div className="hidden md:block rounded-2xl border border-slate-200 bg-white overflow-x-auto shadow-sm no-print">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
               <tr>

@@ -184,7 +184,65 @@ export default function FeesPage() {
         </div>
 
         {tab === "invoices" && (
-          <div className="rounded-2xl border border-slate-200 bg-white overflow-x-auto shadow-sm no-print">
+          <>
+            {/* Mobile Invoice Cards */}
+            <div className="space-y-3 md:hidden no-print">
+              {invoices.map((inv) => (
+                <div key={inv._id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-2.5 text-xs">
+                  <div className="flex justify-between items-center">
+                    <span className="font-mono font-bold text-teal-800">{inv.invoiceNo}</span>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                        inv.status === "PAID"
+                          ? "bg-emerald-100 text-emerald-800"
+                          : inv.status === "PARTIAL"
+                          ? "bg-amber-100 text-amber-800"
+                          : "bg-rose-100 text-rose-800"
+                      }`}
+                    >
+                      {inv.status}
+                    </span>
+                  </div>
+                  <div>
+                    <p className="text-sm font-extrabold text-slate-900">{inv.studentName}</p>
+                    <p className="text-slate-500">
+                      {inv.className} • {inv.month}
+                    </p>
+                  </div>
+                  <div className="flex justify-between bg-slate-50 rounded-xl p-2.5">
+                    <span>Payable: <strong>{formatBDT(inv.totalPayable)}</strong></span>
+                    <span className="text-rose-600 font-bold">Due: {formatBDT(inv.dueAmount)}</span>
+                  </div>
+                  <div className="flex gap-2">
+                    {inv.dueAmount > 0 && (
+                      <button
+                        onClick={() => {
+                          setPayInvoice(inv);
+                          setPayForm({
+                            amount: String(inv.dueAmount),
+                            paymentMethod: "BKASH",
+                            transactionId: "",
+                          });
+                        }}
+                        className="flex-1 rounded-xl bg-teal-700 py-2 font-bold text-white"
+                      >
+                        Collect Fee
+                      </button>
+                    )}
+                    {inv.paidAmount > 0 && (
+                      <button
+                        onClick={() => setReceiptInvoice(inv)}
+                        className="flex-1 rounded-xl border border-slate-300 py-2 font-bold text-slate-700"
+                      >
+                        Receipt
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="hidden md:block rounded-2xl border border-slate-200 bg-white overflow-x-auto shadow-sm no-print">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
                 <tr>
@@ -261,6 +319,7 @@ export default function FeesPage() {
               </tbody>
             </table>
           </div>
+          </>
         )}
 
         {tab === "ledger" && (

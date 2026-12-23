@@ -4,10 +4,32 @@
   --font-sans: var(--font-jakarta), var(--font-hind), sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
 body {
   background-color: #f8fafc;
   color: #0f172a;
   font-family: var(--font-jakarta), var(--font-hind), system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
 
 @media print {

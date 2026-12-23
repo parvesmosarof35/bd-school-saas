@@ -54,7 +54,49 @@ export default function AdmissionsPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white overflow-x-auto shadow-sm">
+        {/* Mobile Card View */}
+        <div className="space-y-3 md:hidden">
+          {admissions.map((a) => (
+            <div key={a._id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-2.5 text-xs">
+              <div className="flex justify-between items-center">
+                <span className="font-mono font-bold text-teal-800">{a.applicationNo}</span>
+                <span
+                  className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                    a.status === "APPROVED"
+                      ? "bg-emerald-100 text-emerald-800"
+                      : a.status === "REJECTED"
+                      ? "bg-rose-100 text-rose-800"
+                      : "bg-amber-100 text-amber-800"
+                  }`}
+                >
+                  {a.status}
+                </span>
+              </div>
+              <p className="text-sm font-extrabold text-slate-900">{a.studentName}</p>
+              <p className="text-slate-600">
+                {a.desiredClassName} • {a.shift} • {a.guardianPhone}
+              </p>
+              {a.status === "PENDING" && (
+                <div className="flex gap-2 pt-1">
+                  <button
+                    onClick={() => updateStatus(a._id, "APPROVED")}
+                    className="flex-1 rounded-xl bg-emerald-600 py-2 font-bold text-white"
+                  >
+                    Approve & Enroll
+                  </button>
+                  <button
+                    onClick={() => updateStatus(a._id, "REJECTED")}
+                    className="rounded-xl border border-rose-200 px-3 py-2 font-bold text-rose-600"
+                  >
+                    Reject
+                  </button>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div className="hidden md:block rounded-2xl border border-slate-200 bg-white overflow-x-auto shadow-sm">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
               <tr>

@@ -180,7 +180,47 @@ export default function AttendancePage() {
           </button>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white overflow-x-auto shadow-sm">
+        {/* Mobile Touch Attendance Cards */}
+        <div className="space-y-3 md:hidden">
+          {records.map((rec, idx) => (
+            <div key={rec.studentId} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-2.5 text-xs">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-extrabold text-slate-900">
+                    #{rec.rollNo} • {rec.studentName}
+                  </p>
+                  <p className="font-mono text-[11px] text-teal-800">{rec.studentCode}</p>
+                </div>
+              </div>
+              <div className="grid grid-cols-4 gap-1.5">
+                {(["PRESENT", "ABSENT", "LATE", "LEAVE"] as const).map((st) => (
+                  <button
+                    key={st}
+                    type="button"
+                    onClick={() =>
+                      setRecords((prev) =>
+                        prev.map((item, i) => (i === idx ? { ...item, status: st } : item))
+                      )
+                    }
+                    className={`rounded-xl py-2 text-[10px] font-bold border ${
+                      rec.status === st
+                        ? st === "PRESENT"
+                          ? "bg-emerald-600 text-white border-emerald-600"
+                          : st === "ABSENT"
+                          ? "bg-rose-600 text-white border-rose-600"
+                          : "bg-amber-500 text-white border-amber-500"
+                        : "bg-slate-50 text-slate-600 border-slate-200"
+                    }`}
+                  >
+                    {st}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="hidden md:block rounded-2xl border border-slate-200 bg-white overflow-x-auto shadow-sm">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
               <tr>
