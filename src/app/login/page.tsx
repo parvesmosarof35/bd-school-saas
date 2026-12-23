@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { GraduationCap, Lock, Mail, ArrowRight, CheckCircle2 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
@@ -41,10 +42,13 @@ export default function LoginPage() {
     <div className="min-h-screen grid lg:grid-cols-12 bg-slate-50">
       {/* Left Visual Campus Panel */}
       <div className="hidden lg:flex lg:col-span-6 relative overflow-hidden bg-teal-950 text-white flex-col justify-between p-12">
-        <img
+        <Image
           src="/images/smart-classroom.jpg"
           alt="Bangladeshi Smart Classroom"
-          className="absolute inset-0 h-full w-full object-cover opacity-45"
+          fill
+          priority
+          sizes="50vw"
+          className="object-cover opacity-45"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-teal-950 via-teal-950/60 to-teal-950/40" />
 
@@ -85,9 +89,11 @@ export default function LoginPage() {
       <div className="lg:col-span-6 flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/60">
           <div className="flex items-center gap-3 mb-6">
-            <img
+            <Image
               src="/images/emblem-dma.svg"
               alt="Crest"
+              width={44}
+              height={44}
               className="h-11 w-11 rounded-xl border border-slate-200 p-0.5"
             />
             <div>

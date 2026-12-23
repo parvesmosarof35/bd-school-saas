@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import {
   GraduationCap,
   MapPin,
@@ -223,9 +224,11 @@ export default function PublicSchoolPage() {
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
-            <img
+            <Image
               src={school.logoUrl || "/images/emblem-dma.svg"}
               alt={school.name}
+              width={40}
+              height={40}
               className="h-10 w-10 rounded-xl border border-slate-200 bg-white p-0.5 object-contain"
             />
             <div>
@@ -267,18 +270,23 @@ export default function PublicSchoolPage() {
 
       {/* Cinematic Campus Hero Banner */}
       <section className="relative h-[320px] sm:h-[380px] overflow-hidden bg-teal-950 no-print">
-        <img
+        <Image
           src={school.bannerUrl || "/images/hero-campus.jpg"}
           alt={school.name}
-          className="h-full w-full object-cover"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/20" />
         <div className="absolute inset-0 mx-auto max-w-7xl px-4 sm:px-6 flex flex-col justify-end pb-8 text-white">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex items-center gap-4">
-              <img
+              <Image
                 src={school.logoUrl || "/images/emblem-dma.svg"}
                 alt={school.name}
+                width={80}
+                height={80}
                 className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl border-2 border-white bg-white p-1 shadow-xl"
               />
               <div>
@@ -420,10 +428,12 @@ export default function PublicSchoolPage() {
                 key={item.title}
                 className="group relative h-48 overflow-hidden rounded-2xl border border-slate-200 shadow-sm"
               >
-                <img
+                <Image
                   src={item.img}
                   alt={item.title}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
                 <p className="absolute bottom-3 left-3.5 text-xs font-bold text-white">

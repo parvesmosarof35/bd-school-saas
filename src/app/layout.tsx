@@ -14,10 +14,52 @@ const hindSiliguri = Hind_Siliguri({
   subsets: ["bengali", "latin"],
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://bd-school-saas-2979-72-61-73-189.sslip.io";
+
 export const metadata: Metadata = {
-  title: "ShikshaOS BD — Multi-Tenant School Management SaaS",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "ShikshaOS BD — Multi-Tenant School Management SaaS for Bangladesh",
+    template: "%s | ShikshaOS BD",
+  },
   description:
-    "Complete cloud ERP & public portal for Bangladeshi schools, colleges, and madrasahs — NCTB GPA results, bKash/Nagad fees, attendance, ID cards, and multi-school SaaS.",
+    "Complete cloud ERP & public portal for Bangladeshi schools, colleges, and madrasahs — NCTB CQ+MCQ GPA results, bKash/Nagad fee receipts, attendance, digital ID cards, and multi-school SaaS.",
+  keywords: [
+    "School Management Software Bangladesh",
+    "School ERP SaaS Bangladesh",
+    "NCTB GPA Result System",
+    "bKash School Fee Management",
+    "Online School Admission Bangladesh",
+    "EIIN School Portal",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_BD",
+    url: siteUrl,
+    siteName: "ShikshaOS BD",
+    title: "ShikshaOS BD — Multi-Tenant School Management SaaS for Bangladesh",
+    description:
+      "Unify admissions, daily attendance, NCTB GPA results, bKash/Nagad fee receipts, and public school websites in one platform.",
+    images: [
+      {
+        url: "/images/hero-campus.jpg",
+        width: 1200,
+        height: 675,
+        alt: "ShikshaOS BD — Modern Bangladeshi School Campus",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ShikshaOS BD — School Management SaaS",
+    description:
+      "Complete School ERP & Public Portal for Bangladeshi Schools, Colleges, and Madrasahs.",
+    images: ["/images/hero-campus.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

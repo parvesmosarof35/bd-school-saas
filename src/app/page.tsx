@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   GraduationCap,
@@ -80,6 +81,23 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       {/* Floating Glassmorphic Navbar */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            name: "ShikshaOS BD",
+            applicationCategory: "EducationalApplication",
+            operatingSystem: "Web",
+            offers: {
+              "@type": "Offer",
+              priceCurrency: "BDT",
+              price: "1500",
+            },
+          }),
+        }}
+      />
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
           <Link href="/" className="flex items-center gap-3">
@@ -141,6 +159,7 @@ export default function HomePage() {
       </header>
 
       {/* Editorial Hero Section with Campus Photography & Floating UI Cards */}
+      <main>
       <section className="relative overflow-hidden bg-gradient-to-br from-[#042f2e] via-[#0f524c] to-[#064e3b] text-white">
         <div
           className="absolute inset-0 opacity-15"
@@ -268,11 +287,14 @@ export default function HomePage() {
 
             {/* Right Visual Showcase with Real Campus Photography */}
             <div className="lg:col-span-6 relative">
-              <div className="relative rounded-3xl overflow-hidden border border-white/20 shadow-2xl bg-slate-900">
-                <img
+              <div className="relative h-[360px] sm:h-[430px] rounded-3xl overflow-hidden border border-white/20 shadow-2xl bg-slate-900">
+                <Image
                   src="/images/hero-campus.jpg"
                   alt="Bangladeshi School Campus"
-                  className="w-full h-[360px] sm:h-[430px] object-cover"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-transparent" />
 
@@ -282,7 +304,7 @@ export default function HomePage() {
                     <ClipboardCheck className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-[11px] font-semibold text-slate-500">Today&apos;s Attendance</p>
+                    <p className="text-[11px] font-semibold text-slate-600">Today&apos;s Attendance</p>
                     <p className="text-sm font-extrabold text-slate-900">96.8% Present</p>
                   </div>
                 </div>
@@ -307,19 +329,25 @@ export default function HomePage() {
                     </p>
                   </div>
                   <div className="flex -space-x-2">
-                    <img
+                    <Image
                       src="/images/smart-classroom.jpg"
                       alt="Smart Classroom"
+                      width={44}
+                      height={44}
                       className="h-11 w-11 rounded-xl object-cover ring-2 ring-white shadow"
                     />
-                    <img
+                    <Image
                       src="/images/library-study.jpg"
                       alt="School Library"
+                      width={44}
+                      height={44}
                       className="h-11 w-11 rounded-xl object-cover ring-2 ring-white shadow"
                     />
-                    <img
+                    <Image
                       src="/images/bd-school-assembly.jpg"
                       alt="Morning Assembly"
+                      width={44}
+                      height={44}
                       className="h-11 w-11 rounded-xl object-cover ring-2 ring-white shadow"
                     />
                   </div>
@@ -332,8 +360,8 @@ export default function HomePage() {
 
       {/* Education Boards Trust Bar */}
       <div className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
-          <span className="font-bold uppercase tracking-wider text-slate-400">
+        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
+          <span className="font-bold uppercase tracking-wider text-slate-700">
             {isBn ? "সকল বোর্ডের কারিকুলাম সমর্থিত" : "Compatible With All Bangladesh Boards"}
           </span>
           <div className="flex flex-wrap gap-3 font-semibold text-slate-700">
@@ -371,14 +399,16 @@ export default function HomePage() {
         <div className="grid gap-5 md:grid-cols-12">
           {/* Large Feature Photo */}
           <div className="md:col-span-6 relative group rounded-3xl overflow-hidden shadow-md border border-slate-200 h-80">
-            <img
+            <Image
               src="/images/smart-classroom.jpg"
               alt="Smart Classroom in Bangladesh"
-              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover transition duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
             <div className="absolute bottom-5 left-5 right-5 text-white">
-              <span className="rounded-full bg-teal-600 px-2.5 py-0.5 text-[10px] font-bold uppercase">
+              <span className="rounded-full bg-teal-800 px-2.5 py-0.5 text-[10px] font-bold uppercase text-white">
                 Smart Academics
               </span>
               <h3 className="mt-2 text-lg font-extrabold">
@@ -394,14 +424,16 @@ export default function HomePage() {
 
           {/* Second Feature Photo */}
           <div className="md:col-span-6 relative group rounded-3xl overflow-hidden shadow-md border border-slate-200 h-80">
-            <img
+            <Image
               src="/images/library-study.jpg"
               alt="Students Studying in Library"
-              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover transition duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
             <div className="absolute bottom-5 left-5 right-5 text-white">
-              <span className="rounded-full bg-amber-500 px-2.5 py-0.5 text-[10px] font-bold uppercase text-slate-950">
+              <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-bold uppercase text-slate-950">
                 Student Portal
               </span>
               <h3 className="mt-2 text-lg font-extrabold">
@@ -417,12 +449,14 @@ export default function HomePage() {
 
           {/* Bottom Strip Cards */}
           <div className="md:col-span-5 relative group rounded-3xl overflow-hidden shadow-md border border-slate-200 h-64">
-            <img
+            <Image
               src="/images/bd-school-assembly.jpg"
               alt="Bangladeshi School Assembly"
-              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              fill
+              sizes="(max-width: 768px) 100vw, 42vw"
+              className="object-cover transition duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
             <div className="absolute bottom-4 left-5 right-5 text-white">
               <h3 className="text-base font-extrabold">
                 {isBn ? "১-ক্লিকে শ্রেণিভিত্তিক হাজিরা" : "One-Click Daily Section Attendance"}
@@ -434,10 +468,12 @@ export default function HomePage() {
           </div>
 
           <div className="md:col-span-7 relative group rounded-3xl overflow-hidden shadow-md border border-slate-200 h-64">
-            <img
+            <Image
               src="/images/hero-campus.jpg"
               alt="Green School Campus"
-              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              fill
+              sizes="(max-width: 768px) 100vw, 58vw"
+              className="object-cover transition duration-500 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-teal-950/90 via-teal-950/35 to-transparent" />
             <div className="absolute bottom-4 left-5 right-5 text-white flex flex-wrap items-end justify-between gap-3">
@@ -503,7 +539,7 @@ export default function HomePage() {
               <div className="rounded-2xl border-2 border-slate-800 bg-white p-6">
                 <div className="flex items-center justify-between border-b border-slate-200 pb-4 mb-4">
                   <div className="flex items-center gap-3">
-                    <img src="/images/emblem-dma.svg" alt="DMA Crest" className="h-12 w-12" />
+                    <Image src="/images/emblem-dma.svg" alt="DMA Crest" width={48} height={48} className="h-12 w-12" />
                     <div>
                       <h3 className="text-base font-extrabold text-slate-900">
                         DHAKA MODEL ACADEMY
@@ -605,9 +641,11 @@ export default function HomePage() {
                   <p className="text-[10px] text-teal-200">STUDENT IDENTITY CARD • 2026</p>
                 </div>
                 <div className="p-5 space-y-2.5">
-                  <img
+                  <Image
                     src="/images/emblem-dma.svg"
                     alt="Student Crest"
+                    width={64}
+                    height={64}
                     className="mx-auto h-16 w-16 rounded-2xl"
                   />
                   <h4 className="text-sm font-extrabold">Ayman Sadiq (আয়মান সাদিক)</h4>
@@ -686,25 +724,29 @@ export default function HomePage() {
               className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm hover:shadow-xl transition flex flex-col"
             >
               <div className="relative h-48 overflow-hidden bg-teal-900">
-                <img
+                <Image
                   src={
                     s.bannerUrl ||
                     (idx % 2 === 0 ? "/images/hero-campus.jpg" : "/images/smart-classroom.jpg")
                   }
                   alt={s.name}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover transition duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
                 <span className="absolute top-4 right-4 rounded-full bg-white/95 px-3 py-1 text-xs font-extrabold text-teal-900 shadow">
                   EIIN: {s.eiin}
                 </span>
                 <div className="absolute bottom-4 left-5 flex items-center gap-3.5">
-                  <img
+                  <Image
                     src={
                       s.logoUrl ||
                       (idx % 2 === 0 ? "/images/emblem-dma.svg" : "/images/emblem-ctg.svg")
                     }
                     alt={`${s.name} Crest`}
+                    width={56}
+                    height={56}
                     className="h-14 w-14 rounded-2xl border-2 border-white bg-white p-0.5 shadow-lg"
                   />
                   <div className="text-white">
@@ -895,6 +937,7 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+      </main>
 
       {/* Footer */}
       <footer className="border-t border-slate-200 bg-slate-900 text-slate-300">
